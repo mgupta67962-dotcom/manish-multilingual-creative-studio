@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { Home, MessageSquare, ImagePlus, Wand2, Film, Clapperboard, Sparkles as Enh, FolderHeart } from "lucide-react";
 
@@ -73,6 +74,19 @@ export function BeforeAfter({ before, after }: { before: string; after: string }
         onChange={(e) => { const el = e.currentTarget.parentElement!.querySelector<HTMLElement>(".ba-before")!; el.style.clipPath = `inset(0 ${100 - +e.currentTarget.value}% 0 0)`; }} />
       <span className="absolute left-2 top-2 rounded bg-background/70 px-2 py-0.5 text-xs">Before</span>
       <span className="absolute right-2 top-2 rounded bg-background/70 px-2 py-0.5 text-xs">After</span>
+    </div>
+  );
+}
+
+export function Chips({ label, options, value, onChange }: { label: string; options: string[]; value: string; onChange: (v: string) => void }) {
+  return (
+    <div>
+      <p className="mb-2 text-xs uppercase tracking-wider text-muted-foreground">{label}</p>
+      <div className="flex flex-wrap gap-2">
+        {options.map((o) => (
+          <button key={o} type="button" onClick={() => onChange(o)} className={cn("rounded-full border px-3 py-1 text-sm transition", value === o ? "border-primary bg-primary/20" : "hover:bg-secondary")}>{o}</button>
+        ))}
+      </div>
     </div>
   );
 }

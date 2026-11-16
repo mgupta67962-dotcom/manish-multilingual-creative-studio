@@ -4,10 +4,10 @@ import { Download, Save, Wand } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { PageTitle, Spinner } from "@/components/Shell";
+import { Chips, PageTitle, Spinner } from "@/components/Shell";
 import { generateImage } from "@/lib/ai-client";
 import { b64ToBlob, download, saveCreation } from "@/lib/gallery";
-import { cn, pageHead } from "@/lib/utils";
+import { pageHead } from "@/lib/utils";
 
 export const Route = createFileRoute("/image")({
   head: () => pageHead("AI Image Generator", "Turn text into realistic, cinematic, anime or 3D images."),
@@ -70,15 +70,3 @@ function ImageGen() {
   );
 }
 
-export function Chips({ label, options, value, onChange }: { label: string; options: string[]; value: string; onChange: (v: string) => void }) {
-  return (
-    <div>
-      <p className="mb-2 text-xs uppercase tracking-wider text-muted-foreground">{label}</p>
-      <div className="flex flex-wrap gap-2">
-        {options.map((o) => (
-          <button key={o} type="button" onClick={() => onChange(o)} className={cn("rounded-full border px-3 py-1 text-sm transition", value === o ? "border-primary bg-primary/20" : "hover:bg-secondary")}>{o}</button>
-        ))}
-      </div>
-    </div>
-  );
-}
