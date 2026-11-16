@@ -10,7 +10,7 @@ export const Route = createFileRoute("/api/image")({
         if (!prompt?.trim()) return Response.json({ error: "Prompt is required" }, { status: 400 });
         const res = await fetch(`${GATEWAY}/images/generations`, {
           method: "POST",
-          headers: { Authorization: `Bearer ${process.env.LOVABLE_API_KEY}`, "Content-Type": "application/json" },
+          headers: { Authorization: `Bearer ${process.env["LOVABLE_API_KEY"]}`, "Content-Type": "application/json" },
           body: JSON.stringify({ model: IMAGE_MODEL, prompt, size: SIZES.includes(size) ? size : "1024x1024", quality: "low" }),
         });
         const text = await res.text();

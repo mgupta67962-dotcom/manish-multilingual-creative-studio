@@ -12,7 +12,9 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ChatRouteImport } from './routes/chat'
 import { Route as EditRouteImport } from './routes/edit'
+import { Route as EditorRouteImport } from './routes/editor'
 import { Route as EnhanceRouteImport } from './routes/enhance'
+import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as ImageRouteImport } from './routes/image'
 import { Route as VideoRouteImport } from './routes/video'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
@@ -34,9 +36,19 @@ const EditRoute = EditRouteImport.update({
   path: '/edit',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EditorRoute = EditorRouteImport.update({
+  id: '/editor',
+  path: '/editor',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EnhanceRoute = EnhanceRouteImport.update({
   id: '/enhance',
   path: '/enhance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ImageRoute = ImageRouteImport.update({
@@ -69,7 +81,9 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/chat': typeof ChatRoute
   '/edit': typeof EditRoute
+  '/editor': typeof EditorRoute
   '/enhance': typeof EnhanceRoute
+  '/gallery': typeof GalleryRoute
   '/image': typeof ImageRoute
   '/video': typeof VideoRoute
   '/api/chat': typeof ApiChatRoute
@@ -80,7 +94,9 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/chat': typeof ChatRoute
   '/edit': typeof EditRoute
+  '/editor': typeof EditorRoute
   '/enhance': typeof EnhanceRoute
+  '/gallery': typeof GalleryRoute
   '/image': typeof ImageRoute
   '/video': typeof VideoRoute
   '/api/chat': typeof ApiChatRoute
@@ -92,7 +108,9 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/chat': typeof ChatRoute
   '/edit': typeof EditRoute
+  '/editor': typeof EditorRoute
   '/enhance': typeof EnhanceRoute
+  '/gallery': typeof GalleryRoute
   '/image': typeof ImageRoute
   '/video': typeof VideoRoute
   '/api/chat': typeof ApiChatRoute
@@ -105,7 +123,9 @@ export interface FileRouteTypes {
     | '/'
     | '/chat'
     | '/edit'
+    | '/editor'
     | '/enhance'
+    | '/gallery'
     | '/image'
     | '/video'
     | '/api/chat'
@@ -116,7 +136,9 @@ export interface FileRouteTypes {
     | '/'
     | '/chat'
     | '/edit'
+    | '/editor'
     | '/enhance'
+    | '/gallery'
     | '/image'
     | '/video'
     | '/api/chat'
@@ -127,7 +149,9 @@ export interface FileRouteTypes {
     | '/'
     | '/chat'
     | '/edit'
+    | '/editor'
     | '/enhance'
+    | '/gallery'
     | '/image'
     | '/video'
     | '/api/chat'
@@ -139,7 +163,9 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ChatRoute: typeof ChatRoute
   EditRoute: typeof EditRoute
+  EditorRoute: typeof EditorRoute
   EnhanceRoute: typeof EnhanceRoute
+  GalleryRoute: typeof GalleryRoute
   ImageRoute: typeof ImageRoute
   VideoRoute: typeof VideoRoute
   ApiChatRoute: typeof ApiChatRoute
@@ -170,11 +196,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EditRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/editor': {
+      id: '/editor'
+      path: '/editor'
+      fullPath: '/editor'
+      preLoaderRoute: typeof EditorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/enhance': {
       id: '/enhance'
       path: '/enhance'
       fullPath: '/enhance'
       preLoaderRoute: typeof EnhanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/image': {
@@ -219,7 +259,9 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ChatRoute: ChatRoute,
   EditRoute: EditRoute,
+  EditorRoute: EditorRoute,
   EnhanceRoute: EnhanceRoute,
+  GalleryRoute: GalleryRoute,
   ImageRoute: ImageRoute,
   VideoRoute: VideoRoute,
   ApiChatRoute: ApiChatRoute,

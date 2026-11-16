@@ -7,7 +7,7 @@ export const Route = createFileRoute("/api/chat")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        const key = process.env.OPENROUTER_API_KEY;
+        const key = process.env["OPENROUTER_API_KEY"];
         if (!key) return Response.json({ error: "Chat is not configured (missing OpenRouter key)." }, { status: 500 });
         const { messages } = (await request.json()) as { messages: { role: string; content: string }[] };
         if (!Array.isArray(messages) || !messages.length) return Response.json({ error: "No message" }, { status: 400 });

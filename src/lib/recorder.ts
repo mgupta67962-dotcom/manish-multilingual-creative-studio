@@ -8,7 +8,7 @@ export function startRecording(stream: MediaStream) {
   const chunks: Blob[] = [];
   rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
   rec.start(250);
-  return () => new Promise<Blob>((res) => { rec.onstop = () => res(new Blob(chunks, { type: mimeType.split(";")[0] })); rec.stop(); });
+  return () => new Promise<Blob>((res) => { rec.onstop = () => res(new Blob(chunks, { type: mimeType.split(";")[0] ?? "video/webm" })); rec.stop(); });
 }
 export const ext = (b: Blob) => (b.type.includes("mp4") ? "mp4" : "webm");
 export const ASPECTS = { "16:9": [1280, 720], "9:16": [720, 1280], "1:1": [1080, 1080] } as const;

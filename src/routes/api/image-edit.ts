@@ -19,7 +19,7 @@ export const Route = createFileRoute("/api/image-edit")({
         fd.set("image", image, image.name || "input.png");
         const res = await fetch(`${GATEWAY}/images/edits`, {
           method: "POST",
-          headers: { Authorization: `Bearer ${process.env.LOVABLE_API_KEY}` },
+          headers: { Authorization: `Bearer ${process.env["LOVABLE_API_KEY"]}` },
           body: fd,
         });
         const text = await res.text();
