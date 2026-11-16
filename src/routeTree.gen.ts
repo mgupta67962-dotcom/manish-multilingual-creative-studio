@@ -10,33 +10,167 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ChatRouteImport } from './routes/chat'
+import { Route as EditRouteImport } from './routes/edit'
+import { Route as EditorRouteImport } from './routes/editor'
+import { Route as EnhanceRouteImport } from './routes/enhance'
+import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as ImageRouteImport } from './routes/image'
+import { Route as VideoRouteImport } from './routes/video'
+import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as ApiImageRouteImport } from './routes/api/image'
+import { Route as ApiImageEditRouteImport } from './routes/api/image-edit'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ChatRoute = ChatRouteImport.update({
+  id: '/chat',
+  path: '/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EditRoute = EditRouteImport.update({
+  id: '/edit',
+  path: '/edit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EditorRoute = EditorRouteImport.update({
+  id: '/editor',
+  path: '/editor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnhanceRoute = EnhanceRouteImport.update({
+  id: '/enhance',
+  path: '/enhance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImageRoute = ImageRouteImport.update({
+  id: '/image',
+  path: '/image',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VideoRoute = VideoRouteImport.update({
+  id: '/video',
+  path: '/video',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiChatRoute = ApiChatRouteImport.update({
+  id: '/api/chat',
+  path: '/api/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiImageRoute = ApiImageRouteImport.update({
+  id: '/api/image',
+  path: '/api/image',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiImageEditRoute = ApiImageEditRouteImport.update({
+  id: '/api/image-edit',
+  path: '/api/image-edit',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/chat': typeof ChatRoute
+  '/edit': typeof EditRoute
+  '/editor': typeof EditorRoute
+  '/enhance': typeof EnhanceRoute
+  '/gallery': typeof GalleryRoute
+  '/image': typeof ImageRoute
+  '/video': typeof VideoRoute
+  '/api/chat': typeof ApiChatRoute
+  '/api/image': typeof ApiImageRoute
+  '/api/image-edit': typeof ApiImageEditRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/chat': typeof ChatRoute
+  '/edit': typeof EditRoute
+  '/editor': typeof EditorRoute
+  '/enhance': typeof EnhanceRoute
+  '/gallery': typeof GalleryRoute
+  '/image': typeof ImageRoute
+  '/video': typeof VideoRoute
+  '/api/chat': typeof ApiChatRoute
+  '/api/image': typeof ApiImageRoute
+  '/api/image-edit': typeof ApiImageEditRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/chat': typeof ChatRoute
+  '/edit': typeof EditRoute
+  '/editor': typeof EditorRoute
+  '/enhance': typeof EnhanceRoute
+  '/gallery': typeof GalleryRoute
+  '/image': typeof ImageRoute
+  '/video': typeof VideoRoute
+  '/api/chat': typeof ApiChatRoute
+  '/api/image': typeof ApiImageRoute
+  '/api/image-edit': typeof ApiImageEditRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/chat'
+    | '/edit'
+    | '/editor'
+    | '/enhance'
+    | '/gallery'
+    | '/image'
+    | '/video'
+    | '/api/chat'
+    | '/api/image'
+    | '/api/image-edit'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/chat'
+    | '/edit'
+    | '/editor'
+    | '/enhance'
+    | '/gallery'
+    | '/image'
+    | '/video'
+    | '/api/chat'
+    | '/api/image'
+    | '/api/image-edit'
+  id:
+    | '__root__'
+    | '/'
+    | '/chat'
+    | '/edit'
+    | '/editor'
+    | '/enhance'
+    | '/gallery'
+    | '/image'
+    | '/video'
+    | '/api/chat'
+    | '/api/image'
+    | '/api/image-edit'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ChatRoute: typeof ChatRoute
+  EditRoute: typeof EditRoute
+  EditorRoute: typeof EditorRoute
+  EnhanceRoute: typeof EnhanceRoute
+  GalleryRoute: typeof GalleryRoute
+  ImageRoute: typeof ImageRoute
+  VideoRoute: typeof VideoRoute
+  ApiChatRoute: typeof ApiChatRoute
+  ApiImageRoute: typeof ApiImageRoute
+  ApiImageEditRoute: typeof ApiImageEditRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +182,91 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/chat': {
+      id: '/chat'
+      path: '/chat'
+      fullPath: '/chat'
+      preLoaderRoute: typeof ChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/edit': {
+      id: '/edit'
+      path: '/edit'
+      fullPath: '/edit'
+      preLoaderRoute: typeof EditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/editor': {
+      id: '/editor'
+      path: '/editor'
+      fullPath: '/editor'
+      preLoaderRoute: typeof EditorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/enhance': {
+      id: '/enhance'
+      path: '/enhance'
+      fullPath: '/enhance'
+      preLoaderRoute: typeof EnhanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/image': {
+      id: '/image'
+      path: '/image'
+      fullPath: '/image'
+      preLoaderRoute: typeof ImageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/video': {
+      id: '/video'
+      path: '/video'
+      fullPath: '/video'
+      preLoaderRoute: typeof VideoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/chat': {
+      id: '/api/chat'
+      path: '/api/chat'
+      fullPath: '/api/chat'
+      preLoaderRoute: typeof ApiChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/image': {
+      id: '/api/image'
+      path: '/api/image'
+      fullPath: '/api/image'
+      preLoaderRoute: typeof ApiImageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/image-edit': {
+      id: '/api/image-edit'
+      path: '/api/image-edit'
+      fullPath: '/api/image-edit'
+      preLoaderRoute: typeof ApiImageEditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ChatRoute: ChatRoute,
+  EditRoute: EditRoute,
+  EditorRoute: EditorRoute,
+  EnhanceRoute: EnhanceRoute,
+  GalleryRoute: GalleryRoute,
+  ImageRoute: ImageRoute,
+  VideoRoute: VideoRoute,
+  ApiChatRoute: ApiChatRoute,
+  ApiImageRoute: ApiImageRoute,
+  ApiImageEditRoute: ApiImageEditRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
