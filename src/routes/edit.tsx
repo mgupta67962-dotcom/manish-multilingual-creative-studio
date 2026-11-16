@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Download, Save, Upload, Wand2 } from "lucide-react";
+import { Download, Save, Wand2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { BeforeAfter, Chips, PageTitle, Spinner } from "@/components/Shell";
+import { BeforeAfter, Chips, UploadBox, PageTitle, Spinner } from "@/components/Shell";
 import { editImage } from "@/lib/ai-client";
 import { prepareUpload } from "@/lib/image-utils";
 import { b64ToBlob, download, saveCreation } from "@/lib/gallery";
@@ -17,15 +17,6 @@ export const Route = createFileRoute("/edit")({
 
 const MODES = ["Custom edit", "Remove background", "Replace background", "Enhance"] as const;
 type Mode = (typeof MODES)[number];
-
-export function UploadBox({ onFile }: { onFile: (f: File) => void }) {
-  return (
-    <label className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 border-dashed p-8 text-sm text-muted-foreground transition hover:border-primary">
-      <Upload className="size-6" /> Tap to upload a photo
-      <input type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files?.[0] && onFile(e.target.files[0])} />
-    </label>
-  );
-}
 
 function Editor() {
   const [file, setFile] = useState<Blob | null>(null);

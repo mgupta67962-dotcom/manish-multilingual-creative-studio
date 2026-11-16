@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 import { Link } from "@tanstack/react-router";
-import { Home, MessageSquare, ImagePlus, Wand2, Film, Clapperboard, Sparkles as Enh, FolderHeart } from "lucide-react";
+import { Home, MessageSquare, ImagePlus, Wand2, Film, Clapperboard, Sparkles as Enh, FolderHeart, Upload } from "lucide-react";
 
 export const TOOLS = [
   { to: "/chat", label: "AI Chat", icon: MessageSquare, desc: "Hindi, English & Hinglish chat" },
@@ -90,3 +90,13 @@ export function Chips({ label, options, value, onChange }: { label: string; opti
     </div>
   );
 }
+
+export function UploadBox({ onFile }: { onFile: (f: File) => void }) {
+  return (
+    <label className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 border-dashed p-8 text-sm text-muted-foreground transition hover:border-primary">
+      <Upload className="size-6" /> Tap to upload a photo
+      <input type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files?.[0] && onFile(e.target.files[0])} />
+    </label>
+  );
+}
+

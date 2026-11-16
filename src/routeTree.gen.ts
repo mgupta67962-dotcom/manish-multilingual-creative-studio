@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ChatRouteImport } from './routes/chat'
+import { Route as EditRouteImport } from './routes/edit'
+import { Route as EnhanceRouteImport } from './routes/enhance'
 import { Route as ImageRouteImport } from './routes/image'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApiImageRouteImport } from './routes/api/image'
@@ -24,6 +26,16 @@ const IndexRoute = IndexRouteImport.update({
 const ChatRoute = ChatRouteImport.update({
   id: '/chat',
   path: '/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EditRoute = EditRouteImport.update({
+  id: '/edit',
+  path: '/edit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnhanceRoute = EnhanceRouteImport.update({
+  id: '/enhance',
+  path: '/enhance',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ImageRoute = ImageRouteImport.update({
@@ -50,6 +62,8 @@ const ApiImageEditRoute = ApiImageEditRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/chat': typeof ChatRoute
+  '/edit': typeof EditRoute
+  '/enhance': typeof EnhanceRoute
   '/image': typeof ImageRoute
   '/api/chat': typeof ApiChatRoute
   '/api/image': typeof ApiImageRoute
@@ -58,6 +72,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/chat': typeof ChatRoute
+  '/edit': typeof EditRoute
+  '/enhance': typeof EnhanceRoute
   '/image': typeof ImageRoute
   '/api/chat': typeof ApiChatRoute
   '/api/image': typeof ApiImageRoute
@@ -67,6 +83,8 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/chat': typeof ChatRoute
+  '/edit': typeof EditRoute
+  '/enhance': typeof EnhanceRoute
   '/image': typeof ImageRoute
   '/api/chat': typeof ApiChatRoute
   '/api/image': typeof ApiImageRoute
@@ -75,13 +93,30 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/chat' | '/image' | '/api/chat' | '/api/image' | '/api/image-edit'
+    | '/'
+    | '/chat'
+    | '/edit'
+    | '/enhance'
+    | '/image'
+    | '/api/chat'
+    | '/api/image'
+    | '/api/image-edit'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/chat' | '/image' | '/api/chat' | '/api/image' | '/api/image-edit'
+  to:
+    | '/'
+    | '/chat'
+    | '/edit'
+    | '/enhance'
+    | '/image'
+    | '/api/chat'
+    | '/api/image'
+    | '/api/image-edit'
   id:
     | '__root__'
     | '/'
     | '/chat'
+    | '/edit'
+    | '/enhance'
     | '/image'
     | '/api/chat'
     | '/api/image'
@@ -91,6 +126,8 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ChatRoute: typeof ChatRoute
+  EditRoute: typeof EditRoute
+  EnhanceRoute: typeof EnhanceRoute
   ImageRoute: typeof ImageRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiImageRoute: typeof ApiImageRoute
@@ -111,6 +148,20 @@ declare module '@tanstack/react-router' {
       path: '/chat'
       fullPath: '/chat'
       preLoaderRoute: typeof ChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/edit': {
+      id: '/edit'
+      path: '/edit'
+      fullPath: '/edit'
+      preLoaderRoute: typeof EditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/enhance': {
+      id: '/enhance'
+      path: '/enhance'
+      fullPath: '/enhance'
+      preLoaderRoute: typeof EnhanceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/image': {
@@ -147,6 +198,8 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ChatRoute: ChatRoute,
+  EditRoute: EditRoute,
+  EnhanceRoute: EnhanceRoute,
   ImageRoute: ImageRoute,
   ApiChatRoute: ApiChatRoute,
   ApiImageRoute: ApiImageRoute,
