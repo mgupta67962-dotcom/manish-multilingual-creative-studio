@@ -46,13 +46,13 @@ function VideoEditor() {
   function split() {
     if (!clip || !preview.current) return;
     const t = preview.current.currentTime;
-    if (t <= clip.start + 0.2 || t >= clip.end - 0.2) return toast.error("Move the playhead inside the trimmed part first");
+    if (t <= clip.start + 0.2 || t >= clip.end - 0.2) { toast.error("Move the playhead inside the trimmed part first"); return; }
     const b = { ...clip, id: crypto.randomUUID(), start: t };
     setClips((cs) => cs.flatMap((c) => (c.id === clip.id ? [{ ...c, end: t }, b] : [c])));
     toast.success(`Split at ${fmt(t)}`);
   }
   function move(i: number, d: number) {
-    setClips((cs) => { const a = [...cs]; const j = i + d; if (j < 0 || j >= a.length) return a; [a[i], a[j]] = [a[j], a[i]]; return a; });
+    setClips((cs) => { const a = [...cs]; const j = i + d; if (j < 0 || j >= a.length) return a; const tmp = a[i]!; a[i] = a[j]!; a[j] = tmp; return a; });
   }
 
   async function exportVideo() {
@@ -67,7 +67,7 @@ function VideoEditor() {
     const stop = startRecording(stream);
     const FADE = transition === "Fade" ? 0.5 : 0;
     for (let i = 0; i < clips.length; i++) {
-      const c = clips[i];
+      const c = clips[i]!;
       setBusy(`Exporting clip ${i + 1} of ${clips.length}…`);
       const v = document.createElement("video");
       v.src = c.url; v.playsInline = true; v.crossOrigin = "anonymous";
