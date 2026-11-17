@@ -12,7 +12,7 @@ export function estimateCost(m: { id: string; pricing: Record<string, string> },
   const p = m.pricing; const r = resolution.toLowerCase();
   const cents = p[`cents_per_video_output_second_${r}`];
   if (cents) return (+cents * duration + (withImage ? +(p['cents_per_image_input'] ?? 0) : 0)) / 100;
-  const sec = p[`duration_seconds_with_audio_${r}`] ?? (r === "1080p" ? p.duration_seconds_with_audio : undefined);
+  const sec = p[`duration_seconds_with_audio_${r}`] ?? (r === "1080p" ? p['duration_seconds_with_audio'] : undefined);
   if (sec) return +sec * duration;
   return null;
 }
