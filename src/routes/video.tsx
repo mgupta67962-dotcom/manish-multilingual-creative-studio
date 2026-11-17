@@ -9,9 +9,10 @@ import { ASPECTS, drawCover, ext, startRecording } from "@/lib/recorder";
 import { loadImage } from "@/lib/image-utils";
 import { download, saveCreation } from "@/lib/gallery";
 import { pageHead } from "@/lib/utils";
+import { AiVideo } from "@/components/AiVideo";
 
 export const Route = createFileRoute("/video")({
-  head: () => pageHead("Video Studio", "Turn photos into smooth motion videos and create animated text clips."),
+  head: () => pageHead("Video Studio", "Generate AI videos from text or from a photo plus a prompt, and create free photo motion clips."),
   component: VideoStudio,
 });
 
@@ -52,14 +53,15 @@ async function render(W: number, H: number, seconds: number, draw: (ctx: CanvasR
 }
 
 function VideoStudio() {
-  const [tab, setTab] = useState("Image to Video");
+  const [tab, setTab] = useState("Text to Video (AI)");
   return (
     <div>
-      <PageTitle title="Video Studio" sub="Bring photos to life, or create text animation clips." />
-      <Chips label="Mode" options={["Image to Video", "Text to Video (AI)", "Text Animation"]} value={tab} onChange={setTab} />
+      <PageTitle title="Video Studio" sub="AI video from text or photo + prompt, plus free photo motion and text clips." />
+      <Chips label="Mode" options={["Text to Video (AI)", "Image to Video (AI)", "Photo Motion (free)", "Text Animation"]} value={tab} onChange={setTab} />
       <div className="mt-5">
-        {tab === "Image to Video" && <ImageToVideo />}
-        {tab === "Text to Video (AI)" && <TextToVideo />}
+        {tab === "Text to Video (AI)" && <AiVideo key="t2v" withImage={false} />}
+        {tab === "Image to Video (AI)" && <AiVideo key="i2v" withImage />}
+        {tab === "Photo Motion (free)" && <ImageToVideo />}
         {tab === "Text Animation" && <TextAnim />}
       </div>
     </div>
@@ -117,18 +119,6 @@ function ImageToVideo() {
         <p className="text-xs text-muted-foreground">Free, made in your browser. This adds camera motion to your photo. It is not AI-generated video.</p>
       </div>
       <Result blob={blob} title={`${effect} video`} busy={busy} />
-    </div>
-  );
-}
-
-function TextToVideo() {
-  return (
-    <div className="rounded-2xl glass p-6">
-      <h2 className="text-lg font-semibold">AI text-to-video is currently unavailable</h2>
-      <p className="mt-2 text-sm text-muted-foreground">
-        Real text-to-video (for example "a golden retriever running in a green park") needs a paid AI video model. No free provider can generate genuine, prompt-accurate video scenes. MANISH AI will not show fake or unrelated clips, so this tool stays off until paid video generation is approved.
-      </p>
-      <p className="mt-3 text-sm text-muted-foreground">Free alternative: create an image in the Image Generator, then animate it in Image to Video.</p>
     </div>
   );
 }

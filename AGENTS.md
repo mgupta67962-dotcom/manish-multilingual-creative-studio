@@ -32,4 +32,4 @@ use the editor.
 ## Project rules
 - Chat calls OpenRouter free models server-side (`/api/chat`, `OPENROUTER_API_KEY`); image gen/edit use Lovable AI Gateway server routes — keys never reach the browser.
 - No auth by design; gallery lives in browser IndexedDB (`src/lib/gallery.ts`) — never claim cloud storage.
-- Image-to-video, text animation and video editing render client-side (canvas + MediaRecorder); AI text-to-video stays disabled until the user approves paid video credits.
+- Image-to-video, text animation and video editing render client-side (canvas + MediaRecorder); AI text-to-video and image-to-video use OpenRouter's /api/v1/videos job API via `/api/video*` server routes (`OPENROUTER_VIDEO_API_KEY`); every paid job shows an estimate and needs an explicit confirm click.
