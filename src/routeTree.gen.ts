@@ -20,6 +20,10 @@ import { Route as VideoRouteImport } from './routes/video'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApiImageRouteImport } from './routes/api/image'
 import { Route as ApiImageEditRouteImport } from './routes/api/image-edit'
+import { Route as ApiVideoIndexRouteImport } from './routes/api/video/index'
+import { Route as ApiVideoIdRouteImport } from './routes/api/video/$id'
+import { Route as ApiVideoModelsRouteImport } from './routes/api/video/models'
+import { Route as ApiVideoIdContentRouteImport } from './routes/api/video/$id.content'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -76,6 +80,26 @@ const ApiImageEditRoute = ApiImageEditRouteImport.update({
   path: '/api/image-edit',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiVideoIndexRoute = ApiVideoIndexRouteImport.update({
+  id: '/api/video/',
+  path: '/api/video/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiVideoIdRoute = ApiVideoIdRouteImport.update({
+  id: '/api/video/$id',
+  path: '/api/video/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiVideoModelsRoute = ApiVideoModelsRouteImport.update({
+  id: '/api/video/models',
+  path: '/api/video/models',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiVideoIdContentRoute = ApiVideoIdContentRouteImport.update({
+  id: '/content',
+  path: '/content',
+  getParentRoute: () => ApiVideoIdRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -89,6 +113,10 @@ export interface FileRoutesByFullPath {
   '/api/chat': typeof ApiChatRoute
   '/api/image': typeof ApiImageRoute
   '/api/image-edit': typeof ApiImageEditRoute
+  '/api/video/$id': typeof ApiVideoIdRouteWithChildren
+  '/api/video/models': typeof ApiVideoModelsRoute
+  '/api/video/': typeof ApiVideoIndexRoute
+  '/api/video/$id/content': typeof ApiVideoIdContentRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -102,6 +130,10 @@ export interface FileRoutesByTo {
   '/api/chat': typeof ApiChatRoute
   '/api/image': typeof ApiImageRoute
   '/api/image-edit': typeof ApiImageEditRoute
+  '/api/video/$id': typeof ApiVideoIdRouteWithChildren
+  '/api/video/models': typeof ApiVideoModelsRoute
+  '/api/video': typeof ApiVideoIndexRoute
+  '/api/video/$id/content': typeof ApiVideoIdContentRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -116,6 +148,10 @@ export interface FileRoutesById {
   '/api/chat': typeof ApiChatRoute
   '/api/image': typeof ApiImageRoute
   '/api/image-edit': typeof ApiImageEditRoute
+  '/api/video/$id': typeof ApiVideoIdRouteWithChildren
+  '/api/video/models': typeof ApiVideoModelsRoute
+  '/api/video/': typeof ApiVideoIndexRoute
+  '/api/video/$id/content': typeof ApiVideoIdContentRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -131,6 +167,10 @@ export interface FileRouteTypes {
     | '/api/chat'
     | '/api/image'
     | '/api/image-edit'
+    | '/api/video/$id'
+    | '/api/video/models'
+    | '/api/video/'
+    | '/api/video/$id/content'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -144,6 +184,10 @@ export interface FileRouteTypes {
     | '/api/chat'
     | '/api/image'
     | '/api/image-edit'
+    | '/api/video/$id'
+    | '/api/video/models'
+    | '/api/video'
+    | '/api/video/$id/content'
   id:
     | '__root__'
     | '/'
@@ -157,6 +201,10 @@ export interface FileRouteTypes {
     | '/api/chat'
     | '/api/image'
     | '/api/image-edit'
+    | '/api/video/$id'
+    | '/api/video/models'
+    | '/api/video/'
+    | '/api/video/$id/content'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -171,6 +219,9 @@ export interface RootRouteChildren {
   ApiChatRoute: typeof ApiChatRoute
   ApiImageRoute: typeof ApiImageRoute
   ApiImageEditRoute: typeof ApiImageEditRoute
+  ApiVideoIdRoute: typeof ApiVideoIdRouteWithChildren
+  ApiVideoModelsRoute: typeof ApiVideoModelsRoute
+  ApiVideoIndexRoute: typeof ApiVideoIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -252,8 +303,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiImageEditRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/video/': {
+      id: '/api/video/'
+      path: '/api/video'
+      fullPath: '/api/video/'
+      preLoaderRoute: typeof ApiVideoIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/video/$id': {
+      id: '/api/video/$id'
+      path: '/api/video/$id'
+      fullPath: '/api/video/$id'
+      preLoaderRoute: typeof ApiVideoIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/video/models': {
+      id: '/api/video/models'
+      path: '/api/video/models'
+      fullPath: '/api/video/models'
+      preLoaderRoute: typeof ApiVideoModelsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/video/$id/content': {
+      id: '/api/video/$id/content'
+      path: '/content'
+      fullPath: '/api/video/$id/content'
+      preLoaderRoute: typeof ApiVideoIdContentRouteImport
+      parentRoute: typeof ApiVideoIdRoute
+    }
   }
 }
+
+interface ApiVideoIdRouteChildren {
+  ApiVideoIdContentRoute: typeof ApiVideoIdContentRoute
+}
+
+const ApiVideoIdRouteChildren: ApiVideoIdRouteChildren = {
+  ApiVideoIdContentRoute: ApiVideoIdContentRoute,
+}
+
+const ApiVideoIdRouteWithChildren = ApiVideoIdRoute._addFileChildren(
+  ApiVideoIdRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -267,6 +358,9 @@ const rootRouteChildren: RootRouteChildren = {
   ApiChatRoute: ApiChatRoute,
   ApiImageRoute: ApiImageRoute,
   ApiImageEditRoute: ApiImageEditRoute,
+  ApiVideoIdRoute: ApiVideoIdRouteWithChildren,
+  ApiVideoModelsRoute: ApiVideoModelsRoute,
+  ApiVideoIndexRoute: ApiVideoIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
