@@ -4,3 +4,7 @@
 - [x] Add its dashboard card, navigation entry, route metadata, and focused tests.
 - [x] Test upload, ordering, editing, full preview, music, and a real exported video in the browser.
 - [x] Confirm the phone layout fix, final build, and commit.
+- [ ] Add prompt-based cinematic storyboards with four template styles.
+- [ ] Add editable scenes, images, music, timing, transitions, preview, and real browser export.
+- [ ] Keep the free template maker clearly separate from paid realistic AI video.
+- [ ] Test the complete storyboard-to-download flow, mobile layout, unit tests, and build.
