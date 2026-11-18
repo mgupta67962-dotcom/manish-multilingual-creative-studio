@@ -37,7 +37,7 @@ function Index() {
         <ul className="list-disc space-y-1 pl-5">
           <li>Chat uses free OpenRouter models, which have daily and per-minute limits.</li>
           <li>Image creation and editing use a small free monthly AI allowance. It is not unlimited.</li>
-          <li>AI text-to-video is turned off because it would cost money. Animating photos and editing videos run free in your browser.</li>
+          <li>AI video models show their paid cost before you confirm. Free Video Maker, photo motion, text animation and video editing run free in your browser.</li>
           <li>Creations are saved only in this browser on this device. There is no cloud account.</li>
         </ul>
       </section>
