@@ -33,6 +33,7 @@ import {
   type TransitionName,
 } from "@/lib/slideshow";
 import { cn, pageHead } from "@/lib/utils";
+import { TextVideoMaker } from "@/components/TextVideoMaker";
 
 export const Route = createFileRoute("/free-video-maker")({
   head: () =>
@@ -55,6 +56,7 @@ const waitForAudio = (audio: HTMLAudioElement, url: string) =>
   });
 
 function FreeVideoMaker() {
+  const [mode, setMode] = useState<"photos" | "text">("photos");
   const [slides, setSlides] = useState<Slide[]>([]);
   const [selected, setSelected] = useState<string | null>(null);
   const [filter, setFilter] = useState<FilterName>("None");
@@ -356,6 +358,13 @@ function FreeVideoMaker() {
         </p>
       )}
 
+      <div className="mb-5 inline-flex rounded-xl bg-secondary/50 p-1" role="tablist">
+        {([["photos", "Photo Slideshow"], ["text", "Text-to-Video Maker"]] as const).map(([key, label]) => (
+          <button key={key} type="button" role="tab" aria-selected={mode === key} onClick={() => { stopPreview(); setMode(key); }}
+            className={cn("rounded-lg px-4 py-2 text-sm font-medium transition", mode === key ? "bg-primary text-primary-foreground" : "text-muted-foreground")}>{label}</button>
+        ))}
+      </div>
+      {mode === "text" ? <TextVideoMaker supported={supported} /> : (
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1.45fr)_minmax(320px,1fr)]">
         <div className="min-w-0 space-y-5">
           <section className="rounded-2xl glass p-3 md:p-4" aria-label="Video preview">
@@ -511,6 +520,7 @@ function FreeVideoMaker() {
           <p className="-mt-2 text-center text-xs text-muted-foreground">No upload, no AI credits, no subscription. Your photos and music never leave this device.</p>
         </aside>
       </div>
+      )}
     </div>
   );
 }

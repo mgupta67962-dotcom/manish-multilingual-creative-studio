@@ -21,3 +21,16 @@ describe("Free Video Maker timeline", () => {
     expect(moveItem(["a", "b", "c"], 0, 1)).toEqual(["b", "a", "c"]);
   });
 });
+
+import { createStoryboard, clampSceneDuration } from "@/lib/text-video";
+describe("Text-to-Video Maker storyboard", () => {
+  it("turns each prompt sentence into one of four scenes", () => {
+    let n = 0;
+    const s = createStoryboard("One. Two. Three. Four.", "Motivational", () => String(n++));
+    expect(s.map((x) => x.text)).toEqual(["One.", "Two.", "Three.", "Four."]);
+  });
+  it("keeps scene duration between 2 and 8 seconds", () => {
+    expect(clampSceneDuration(1)).toBe(2);
+    expect(clampSceneDuration(9)).toBe(8);
+  });
+});
