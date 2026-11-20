@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 import { Link } from "@tanstack/react-router";
-import { Home, MessageSquare, ImagePlus, Wand2, Film, Clapperboard, Sparkles as Enh, FolderHeart, Upload, Images } from "lucide-react";
+import { Home, MessageSquare, ImagePlus, Wand2, Film, Clapperboard, Sparkles as Enh, FolderHeart, Upload, Images, ScrollText } from "lucide-react";
 
 export const TOOLS = [
   { to: "/chat", label: "AI Chat", icon: MessageSquare, desc: "Hindi, English & Hinglish chat" },
@@ -9,6 +9,7 @@ export const TOOLS = [
   { to: "/enhance", label: "Photo Enhancer", icon: Enh, desc: "Sharpen, denoise and upscale" },
   { to: "/video", label: "Video Studio", icon: Film, desc: "Image-to-video motion & text-to-video" },
   { to: "/free-video-maker", label: "Free Video Maker", icon: Images, desc: "Photos, captions & music — always free" },
+  { to: "/flow-studio", label: "Flow Prompts", icon: ScrollText, desc: "Scene-by-scene prompts for Google Flow" },
   { to: "/editor", label: "Video Editor", icon: Clapperboard, desc: "Trim, merge, filters, captions" },
   { to: "/gallery", label: "My Creations", icon: FolderHeart, desc: "Saved images and videos" },
 ] as const;

@@ -14,6 +14,7 @@ import { Route as ChatRouteImport } from './routes/chat'
 import { Route as EditRouteImport } from './routes/edit'
 import { Route as EditorRouteImport } from './routes/editor'
 import { Route as EnhanceRouteImport } from './routes/enhance'
+import { Route as FlowStudioRouteImport } from './routes/flow-studio'
 import { Route as FreeVideoMakerRouteImport } from './routes/free-video-maker'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as ImageRouteImport } from './routes/image'
@@ -49,6 +50,11 @@ const EditorRoute = EditorRouteImport.update({
 const EnhanceRoute = EnhanceRouteImport.update({
   id: '/enhance',
   path: '/enhance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FlowStudioRoute = FlowStudioRouteImport.update({
+  id: '/flow-studio',
+  path: '/flow-studio',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FreeVideoMakerRoute = FreeVideoMakerRouteImport.update({
@@ -113,6 +119,7 @@ export interface FileRoutesByFullPath {
   '/edit': typeof EditRoute
   '/editor': typeof EditorRoute
   '/enhance': typeof EnhanceRoute
+  '/flow-studio': typeof FlowStudioRoute
   '/free-video-maker': typeof FreeVideoMakerRoute
   '/gallery': typeof GalleryRoute
   '/image': typeof ImageRoute
@@ -131,6 +138,7 @@ export interface FileRoutesByTo {
   '/edit': typeof EditRoute
   '/editor': typeof EditorRoute
   '/enhance': typeof EnhanceRoute
+  '/flow-studio': typeof FlowStudioRoute
   '/free-video-maker': typeof FreeVideoMakerRoute
   '/gallery': typeof GalleryRoute
   '/image': typeof ImageRoute
@@ -150,6 +158,7 @@ export interface FileRoutesById {
   '/edit': typeof EditRoute
   '/editor': typeof EditorRoute
   '/enhance': typeof EnhanceRoute
+  '/flow-studio': typeof FlowStudioRoute
   '/free-video-maker': typeof FreeVideoMakerRoute
   '/gallery': typeof GalleryRoute
   '/image': typeof ImageRoute
@@ -170,6 +179,7 @@ export interface FileRouteTypes {
     | '/edit'
     | '/editor'
     | '/enhance'
+    | '/flow-studio'
     | '/free-video-maker'
     | '/gallery'
     | '/image'
@@ -188,6 +198,7 @@ export interface FileRouteTypes {
     | '/edit'
     | '/editor'
     | '/enhance'
+    | '/flow-studio'
     | '/free-video-maker'
     | '/gallery'
     | '/image'
@@ -206,6 +217,7 @@ export interface FileRouteTypes {
     | '/edit'
     | '/editor'
     | '/enhance'
+    | '/flow-studio'
     | '/free-video-maker'
     | '/gallery'
     | '/image'
@@ -225,6 +237,7 @@ export interface RootRouteChildren {
   EditRoute: typeof EditRoute
   EditorRoute: typeof EditorRoute
   EnhanceRoute: typeof EnhanceRoute
+  FlowStudioRoute: typeof FlowStudioRoute
   FreeVideoMakerRoute: typeof FreeVideoMakerRoute
   GalleryRoute: typeof GalleryRoute
   ImageRoute: typeof ImageRoute
@@ -272,6 +285,13 @@ declare module '@tanstack/react-router' {
       path: '/enhance'
       fullPath: '/enhance'
       preLoaderRoute: typeof EnhanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/flow-studio': {
+      id: '/flow-studio'
+      path: '/flow-studio'
+      fullPath: '/flow-studio'
+      preLoaderRoute: typeof FlowStudioRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/free-video-maker': {
@@ -372,6 +392,7 @@ const rootRouteChildren: RootRouteChildren = {
   EditRoute: EditRoute,
   EditorRoute: EditorRoute,
   EnhanceRoute: EnhanceRoute,
+  FlowStudioRoute: FlowStudioRoute,
   FreeVideoMakerRoute: FreeVideoMakerRoute,
   GalleryRoute: GalleryRoute,
   ImageRoute: ImageRoute,
