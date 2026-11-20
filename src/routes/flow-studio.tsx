@@ -66,7 +66,7 @@ function FlowStudio() {
         <Chips label="Visual style" options={[...STYLES]} value={settings.style} onChange={(v) => set({ style: v as FlowStyle })} />
         <Chips label="Frame" options={["16:9", "9:16"]} value={settings.aspect} onChange={(v) => set({ aspect: v as FlowSettings["aspect"] })} />
         <div className="flex flex-wrap gap-2">
-          <Button variant="hero" onClick={() => { const s = splitStory(story); if (!s.length) return toast.error("Write your story first."); setScenes(s); }}><Wand2 /> Generate scene prompts</Button>
+          <Button variant="hero" onClick={() => { const s = splitStory(story); if (!s.length) { toast.error("Write your story first."); return; } setScenes(s); }}><Wand2 /> Generate scene prompts</Button>
           {scenes.length > 0 && <Button variant="secondary" onClick={() => copy("all", prompts.map((p, i) => `Scene ${i + 1}: ${p}`).join("\n\n"))}>{copied === "all" ? <Check /> : <Copy />} Copy all scenes</Button>}
         </div>
       </section>
