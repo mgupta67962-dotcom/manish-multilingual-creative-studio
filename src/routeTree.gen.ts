@@ -18,6 +18,7 @@ import { Route as FlowStudioRouteImport } from './routes/flow-studio'
 import { Route as FreeVideoMakerRouteImport } from './routes/free-video-maker'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as ImageRouteImport } from './routes/image'
+import { Route as TemplatesRouteImport } from './routes/templates'
 import { Route as VideoRouteImport } from './routes/video'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApiImageRouteImport } from './routes/api/image'
@@ -72,6 +73,11 @@ const ImageRoute = ImageRouteImport.update({
   path: '/image',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TemplatesRoute = TemplatesRouteImport.update({
+  id: '/templates',
+  path: '/templates',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VideoRoute = VideoRouteImport.update({
   id: '/video',
   path: '/video',
@@ -123,6 +129,7 @@ export interface FileRoutesByFullPath {
   '/free-video-maker': typeof FreeVideoMakerRoute
   '/gallery': typeof GalleryRoute
   '/image': typeof ImageRoute
+  '/templates': typeof TemplatesRoute
   '/video': typeof VideoRoute
   '/api/chat': typeof ApiChatRoute
   '/api/image': typeof ApiImageRoute
@@ -142,6 +149,7 @@ export interface FileRoutesByTo {
   '/free-video-maker': typeof FreeVideoMakerRoute
   '/gallery': typeof GalleryRoute
   '/image': typeof ImageRoute
+  '/templates': typeof TemplatesRoute
   '/video': typeof VideoRoute
   '/api/chat': typeof ApiChatRoute
   '/api/image': typeof ApiImageRoute
@@ -162,6 +170,7 @@ export interface FileRoutesById {
   '/free-video-maker': typeof FreeVideoMakerRoute
   '/gallery': typeof GalleryRoute
   '/image': typeof ImageRoute
+  '/templates': typeof TemplatesRoute
   '/video': typeof VideoRoute
   '/api/chat': typeof ApiChatRoute
   '/api/image': typeof ApiImageRoute
@@ -183,6 +192,7 @@ export interface FileRouteTypes {
     | '/free-video-maker'
     | '/gallery'
     | '/image'
+    | '/templates'
     | '/video'
     | '/api/chat'
     | '/api/image'
@@ -202,6 +212,7 @@ export interface FileRouteTypes {
     | '/free-video-maker'
     | '/gallery'
     | '/image'
+    | '/templates'
     | '/video'
     | '/api/chat'
     | '/api/image'
@@ -221,6 +232,7 @@ export interface FileRouteTypes {
     | '/free-video-maker'
     | '/gallery'
     | '/image'
+    | '/templates'
     | '/video'
     | '/api/chat'
     | '/api/image'
@@ -241,6 +253,7 @@ export interface RootRouteChildren {
   FreeVideoMakerRoute: typeof FreeVideoMakerRoute
   GalleryRoute: typeof GalleryRoute
   ImageRoute: typeof ImageRoute
+  TemplatesRoute: typeof TemplatesRoute
   VideoRoute: typeof VideoRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiImageRoute: typeof ApiImageRoute
@@ -313,6 +326,13 @@ declare module '@tanstack/react-router' {
       path: '/image'
       fullPath: '/image'
       preLoaderRoute: typeof ImageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/templates': {
+      id: '/templates'
+      path: '/templates'
+      fullPath: '/templates'
+      preLoaderRoute: typeof TemplatesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/video': {
@@ -396,6 +416,7 @@ const rootRouteChildren: RootRouteChildren = {
   FreeVideoMakerRoute: FreeVideoMakerRoute,
   GalleryRoute: GalleryRoute,
   ImageRoute: ImageRoute,
+  TemplatesRoute: TemplatesRoute,
   VideoRoute: VideoRoute,
   ApiChatRoute: ApiChatRoute,
   ApiImageRoute: ApiImageRoute,

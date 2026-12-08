@@ -14,3 +14,9 @@
 - [x] Add real uploaded-photo understanding using free vision-capable chat models.
 - [x] Add a Flow scene-prompt mode and link to the full Flow Prompts editor.
 - [x] Test photo upload, Flow prompting, mobile layout, and real API responses.
+
+# AI Templates Studio
+
+- [ ] Add all 14 image/post and 12 video categories, search, filters, favourites and recent designs.
+- [ ] Add live customisation, uploads, custom dimensions, reusable local templates and real exports.
+- [ ] Connect dashboard/navigation and verify desktop/mobile, persistence, PNG and video downloads.

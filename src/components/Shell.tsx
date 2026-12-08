@@ -1,6 +1,8 @@
 import { cn } from "@/lib/utils";
 import { Link } from "@tanstack/react-router";
-import { Home, MessageSquare, ImagePlus, Wand2, Film, Clapperboard, Sparkles as Enh, FolderHeart, Upload, Images, ScrollText } from "lucide-react";
+import { Home, MessageSquare, ImagePlus, Wand2, Film, Clapperboard, Sparkles as Enh, FolderHeart, Upload, Images, ScrollText, LayoutTemplate, Menu } from "lucide-react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
 
 export const TOOLS = [
   { to: "/chat", label: "AI Chat", icon: MessageSquare, desc: "Hindi, English & Hinglish chat" },
@@ -9,6 +11,7 @@ export const TOOLS = [
   { to: "/enhance", label: "Photo Enhancer", icon: Enh, desc: "Sharpen, denoise and upscale" },
   { to: "/video", label: "Video Studio", icon: Film, desc: "Image-to-video motion & text-to-video" },
   { to: "/free-video-maker", label: "Free Video Maker", icon: Images, desc: "Photos, captions & music — always free" },
+  { to: "/templates", label: "Templates Studio", icon: LayoutTemplate, desc: "Free image, post & video designs — make them yours" },
   { to: "/flow-studio", label: "Flow Prompts", icon: ScrollText, desc: "Scene-by-scene prompts for Google Flow" },
   { to: "/editor", label: "Video Editor", icon: Clapperboard, desc: "Trim, merge, filters, captions" },
   { to: "/gallery", label: "My Creations", icon: FolderHeart, desc: "Saved images and videos" },
@@ -17,6 +20,7 @@ export const TOOLS = [
 const NAV = [{ to: "/", label: "Home", icon: Home }, ...TOOLS.filter((t) => ["/chat", "/image", "/video", "/gallery"].includes(t.to))];
 
 export function Shell({ children }: { children: React.ReactNode }) {
+  const [menuOpen, setMenuOpen] = useState(false);
   return (
     <div className="min-h-screen pb-24 md:pb-0">
       <header className="sticky top-0 z-30 glass border-x-0 border-t-0">
@@ -25,12 +29,14 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <span className="grid size-8 place-items-center rounded-lg bg-brand font-display text-sm font-bold shadow-glow">M</span>
             <span className="font-display text-lg font-bold tracking-tight">MANISH <span className="text-gradient">AI</span></span>
           </Link>
-          <nav className="hidden gap-1 md:flex">
+          <nav className="hidden flex-wrap justify-end gap-1 xl:flex">
             {TOOLS.map((t) => (
               <Link key={t.to} to={t.to} className="rounded-lg px-3 py-1.5 text-sm text-muted-foreground transition hover:bg-secondary hover:text-foreground" activeProps={{ className: "bg-secondary text-foreground" }}>{t.label}</Link>
             ))}
           </nav>
+          <Button variant="ghost" size="icon" className="xl:hidden" aria-label="All studio tools" aria-expanded={menuOpen} onClick={() => setMenuOpen(value => !value)}><Menu /></Button>
         </div>
+        {menuOpen && <nav aria-label="All studio tools" className="grid grid-cols-2 gap-1 border-t px-4 py-3 xl:hidden">{TOOLS.map(t => <Button key={t.to} variant="ghost" asChild className="h-auto justify-start whitespace-normal text-left"><Link to={t.to} onClick={() => setMenuOpen(false)}><t.icon className="shrink-0" />{t.label}</Link></Button>)}</nav>}
       </header>
       <main className="mx-auto max-w-6xl px-4 py-6 animate-rise">{children}</main>
       <nav className="fixed inset-x-0 bottom-0 z-30 glass border-x-0 border-b-0 md:hidden">
