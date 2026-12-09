@@ -83,7 +83,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: " google-site-verification", content: "UW1qSH1SKyQaLb1vbY7k62AOoiZ66rZV3nlwAS0H06c" },
+      { name: "google-site-verification", content: "UW1qSH1SKyQaLb1vbY7k62AOoiZ66rZV3nlwAS0H06c" },
       { title: "MANISH AI" },
       { name: "description", content: "Your All-in-One AI Creation Studio." },
       { property: "og:type", content: "website" },
