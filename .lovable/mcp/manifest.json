@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "sdk_version": "3.7.0",
+  "path": "/mcp",
+  "auth": {
+    "type": "none"
+  },
+  "mcp": {
+    "server": {
+      "name": "manish-multilingual-creative-studio",
+      "version": "1.0.0",
+      "title": "Manish Multilingual Creative Studio"
+    },
+    "tools": [
+      {
+        "name": "list_templates",
+        "title": "Browse free studio templates",
+        "description": "List public built-in image or video templates, optionally filtered by search and category.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "image",
+                "video"
+              ],
+              "description": "Template type."
+            },
+            "search": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "Search by template name, category or headline."
+            },
+            "category": {
+              "type": "string",
+              "maxLength": 100,
+              "description": "Exact category name; omit for all categories."
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_template",
+        "title": "Read a built-in template",
+        "description": "Read a public built-in template's dimensions, typography, animation and editable scene text; never reads saved designs or media.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 100,
+              "description": "Built-in template ID returned by list_templates."
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "generate_flow_prompts",
+        "title": "Create Flow scene prompts",
+        "description": "Turn a supplied story into up to eight deterministic scene prompts with camera and lighting directions; does not call Google Flow or generate video.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "story": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000,
+              "description": "Story to split into scene beats."
+            },
+            "subject": {
+              "type": "string",
+              "maxLength": 1000,
+              "description": "Main character to keep consistent across scenes."
+            },
+            "setting": {
+              "type": "string",
+              "maxLength": 1000,
+              "description": "Scene location."
+            },
+            "style": {
+              "type": "string",
+              "enum": [
+                "Cinematic film",
+                "Photorealistic",
+                "Anime",
+                "Documentary",
+                "3D animated"
+              ],
+              "description": "Visual style; defaults to Cinematic film."
+            },
+            "aspect": {
+              "type": "string",
+              "enum": [
+                "16:9",
+                "9:16"
+              ],
+              "description": "Frame; defaults to 16:9."
+            }
+          },
+          "required": [
+            "story"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}

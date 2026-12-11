@@ -24,5 +24,5 @@
 # Agent integrations
 
 - [x] Add read-only browser tools for visible templates and Flow scene prompts.
-- [ ] Set up remote MCP tools after the user selects an access policy.
-- [ ] Extract the MCP catalogue and verify the integration.
+- [x] Set up public remote MCP tools for built-in templates and deterministic Flow prompts only.
+- [x] Extract the MCP catalogue and verify unauthenticated discovery, template lookup and prompt generation locally.

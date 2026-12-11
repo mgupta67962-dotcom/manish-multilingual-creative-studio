@@ -36,3 +36,4 @@ use the editor.
 - Templates Studio uses one serialisable design model and canvas renderer for catalogue previews, editing and exports so templates cannot drift from their actual results.
 - Template favourites, recent IDs and custom designs (including uploaded media) use a separate browser IndexedDB store to preserve the existing gallery without schema changes.
 - Browser assistant tools register in their owning screens via useWebMCP and use shared privacy-safe telemetry; this preserves screen scope without exposing stored media remotely.
+- Remote MCP uses SDK-generated routes at /mcp and exposes only built-in template data and pure prompt generation; browser stores and credential-backed AI actions stay outside the public server.

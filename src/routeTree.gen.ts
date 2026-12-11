@@ -18,8 +18,10 @@ import { Route as FlowStudioRouteImport } from './routes/flow-studio'
 import { Route as FreeVideoMakerRouteImport } from './routes/free-video-maker'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as ImageRouteImport } from './routes/image'
+import { Route as McpRouteImport } from './routes/mcp'
 import { Route as TemplatesRouteImport } from './routes/templates'
 import { Route as VideoRouteImport } from './routes/video'
+import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApiImageRouteImport } from './routes/api/image'
 import { Route as ApiImageEditRouteImport } from './routes/api/image-edit'
@@ -73,6 +75,11 @@ const ImageRoute = ImageRouteImport.update({
   path: '/image',
   getParentRoute: () => rootRouteImport,
 } as any)
+const McpRoute = McpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TemplatesRoute = TemplatesRouteImport.update({
   id: '/templates',
   path: '/templates',
@@ -83,6 +90,12 @@ const VideoRoute = VideoRouteImport.update({
   path: '/video',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Char91DotwellKnownChar93OauthProtectedResourceRoute =
+  Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
+    id: '/.well-known/oauth-protected-resource',
+    path: '/.well-known/oauth-protected-resource',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiChatRoute = ApiChatRouteImport.update({
   id: '/api/chat',
   path: '/api/chat',
@@ -129,8 +142,10 @@ export interface FileRoutesByFullPath {
   '/free-video-maker': typeof FreeVideoMakerRoute
   '/gallery': typeof GalleryRoute
   '/image': typeof ImageRoute
+  '/mcp': typeof McpRoute
   '/templates': typeof TemplatesRoute
   '/video': typeof VideoRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/chat': typeof ApiChatRoute
   '/api/image': typeof ApiImageRoute
   '/api/image-edit': typeof ApiImageEditRoute
@@ -149,8 +164,10 @@ export interface FileRoutesByTo {
   '/free-video-maker': typeof FreeVideoMakerRoute
   '/gallery': typeof GalleryRoute
   '/image': typeof ImageRoute
+  '/mcp': typeof McpRoute
   '/templates': typeof TemplatesRoute
   '/video': typeof VideoRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/chat': typeof ApiChatRoute
   '/api/image': typeof ApiImageRoute
   '/api/image-edit': typeof ApiImageEditRoute
@@ -170,8 +187,10 @@ export interface FileRoutesById {
   '/free-video-maker': typeof FreeVideoMakerRoute
   '/gallery': typeof GalleryRoute
   '/image': typeof ImageRoute
+  '/mcp': typeof McpRoute
   '/templates': typeof TemplatesRoute
   '/video': typeof VideoRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/chat': typeof ApiChatRoute
   '/api/image': typeof ApiImageRoute
   '/api/image-edit': typeof ApiImageEditRoute
@@ -192,8 +211,10 @@ export interface FileRouteTypes {
     | '/free-video-maker'
     | '/gallery'
     | '/image'
+    | '/mcp'
     | '/templates'
     | '/video'
+    | '/.well-known/oauth-protected-resource'
     | '/api/chat'
     | '/api/image'
     | '/api/image-edit'
@@ -212,8 +233,10 @@ export interface FileRouteTypes {
     | '/free-video-maker'
     | '/gallery'
     | '/image'
+    | '/mcp'
     | '/templates'
     | '/video'
+    | '/.well-known/oauth-protected-resource'
     | '/api/chat'
     | '/api/image'
     | '/api/image-edit'
@@ -232,8 +255,10 @@ export interface FileRouteTypes {
     | '/free-video-maker'
     | '/gallery'
     | '/image'
+    | '/mcp'
     | '/templates'
     | '/video'
+    | '/.well-known/oauth-protected-resource'
     | '/api/chat'
     | '/api/image'
     | '/api/image-edit'
@@ -253,8 +278,10 @@ export interface RootRouteChildren {
   FreeVideoMakerRoute: typeof FreeVideoMakerRoute
   GalleryRoute: typeof GalleryRoute
   ImageRoute: typeof ImageRoute
+  McpRoute: typeof McpRoute
   TemplatesRoute: typeof TemplatesRoute
   VideoRoute: typeof VideoRoute
+  Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiImageRoute: typeof ApiImageRoute
   ApiImageEditRoute: typeof ApiImageEditRoute
@@ -328,6 +355,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ImageRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mcp': {
+      id: '/mcp'
+      path: '/mcp'
+      fullPath: '/mcp'
+      preLoaderRoute: typeof McpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/templates': {
       id: '/templates'
       path: '/templates'
@@ -340,6 +374,13 @@ declare module '@tanstack/react-router' {
       path: '/video'
       fullPath: '/video'
       preLoaderRoute: typeof VideoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.well-known/oauth-protected-resource': {
+      id: '/.well-known/oauth-protected-resource'
+      path: '/.well-known/oauth-protected-resource'
+      fullPath: '/.well-known/oauth-protected-resource'
+      preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/chat': {
@@ -416,8 +457,11 @@ const rootRouteChildren: RootRouteChildren = {
   FreeVideoMakerRoute: FreeVideoMakerRoute,
   GalleryRoute: GalleryRoute,
   ImageRoute: ImageRoute,
+  McpRoute: McpRoute,
   TemplatesRoute: TemplatesRoute,
   VideoRoute: VideoRoute,
+  Char91DotwellKnownChar93OauthProtectedResourceRoute:
+    Char91DotwellKnownChar93OauthProtectedResourceRoute,
   ApiChatRoute: ApiChatRoute,
   ApiImageRoute: ApiImageRoute,
   ApiImageEditRoute: ApiImageEditRoute,
