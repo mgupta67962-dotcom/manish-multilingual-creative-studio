@@ -20,3 +20,9 @@
 - [ ] Add all 14 image/post and 12 video categories, search, filters, favourites and recent designs.
 - [ ] Add live customisation, uploads, custom dimensions, reusable local templates and real exports.
 - [ ] Connect dashboard/navigation and verify desktop/mobile, persistence, PNG and video downloads.
+
+# Agent integrations
+
+- [x] Add read-only browser tools for visible templates and Flow scene prompts.
+- [ ] Set up remote MCP tools after the user selects an access policy.
+- [ ] Extract the MCP catalogue and verify the integration.

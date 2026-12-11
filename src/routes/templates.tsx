@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Heart, Search, Plus, Film, Image, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useWebMCP } from "use-webmcp-tool";
+import { runWebMCPTool } from "@/lib/webmcp-telemetry";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { TemplateCanvas } from "@/components/TemplateCanvas";
@@ -25,6 +27,16 @@ function TemplatesStudio() {
   function open(design: TemplateDesign) { setEditing(design); update({ ...libraryRef.current, recent: rememberTemplate(libraryRef.current.recent, design.id) }); window.scrollTo({ top: 0 }); }
   const categories = kind === "image" ? IMAGE_CATEGORIES : VIDEO_CATEGORIES;
   const items = filterTemplates([...library.custom, ...BUILTIN_TEMPLATES], kind, search, category, view, library.favourites, library.recent);
+  useWebMCP({
+    name: "read_visible_templates",
+    description: "List the templates currently shown, respecting the selected type, category, search and collection.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true, untrustedContentHint: true },
+    enabled: !editing,
+    execute: () => runWebMCPTool("read_visible_templates", () => !loaded ? "Templates are still loading."
+      : items.length ? items.map(item => `${item.id}: ${item.name} — ${item.category}, ${item.width} × ${item.height}`).join("\n")
+      : "No templates are shown."),
+  });
   if (editing) return <TemplateEditor key={editing.id} initial={editing} onBack={() => setEditing(null)} onSave={async design => { await persist(saveCustom(libraryRef.current, design)); }} />;
   return <div className="space-y-6">
     <header className="flex flex-wrap items-end justify-between gap-4"><div><p className="mb-2 text-xs font-semibold uppercase text-accent">Free Templates</p><h1 className="text-2xl font-bold md:text-3xl">AI Templates Studio</h1><p className="mt-2 text-sm text-muted-foreground">Your designs. Your story. No watermark, no subscription.</p></div><Button variant="hero" disabled={!loaded} onClick={() => open(customDesign(kind))}><Plus /> Create Your Own</Button></header>

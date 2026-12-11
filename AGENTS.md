@@ -35,3 +35,4 @@ use the editor.
 - Image-to-video, text animation and video editing render client-side (canvas + MediaRecorder); AI text-to-video and image-to-video use OpenRouter's /api/v1/videos job API via `/api/video*` server routes (`OPENROUTER_VIDEO_API_KEY`); every paid job shows an estimate and needs an explicit confirm click.
 - Templates Studio uses one serialisable design model and canvas renderer for catalogue previews, editing and exports so templates cannot drift from their actual results.
 - Template favourites, recent IDs and custom designs (including uploaded media) use a separate browser IndexedDB store to preserve the existing gallery without schema changes.
+- Browser assistant tools register in their owning screens via useWebMCP and use shared privacy-safe telemetry; this preserves screen scope without exposing stored media remotely.

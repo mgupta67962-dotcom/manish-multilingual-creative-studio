@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Check, Copy, ExternalLink, Plus, Trash2, Wand2 } from "lucide-react";
 import { useState } from "react";
+import { useWebMCP } from "use-webmcp-tool";
+import { runWebMCPTool } from "@/lib/webmcp-telemetry";
 import { toast } from "sonner";
 import { Chips, PageTitle } from "@/components/Shell";
 import { Button } from "@/components/ui/button";
@@ -39,6 +41,15 @@ function FlowStudio() {
   const set = (p: Partial<FlowSettings>) => setSettings((s) => ({ ...s, ...p }));
   const update = (id: string, p: Partial<FlowScene>) => setScenes((c) => c.map((s) => (s.id === id ? { ...s, ...p } : s)));
   const prompts = scenes.map((s, i) => buildScenePrompt(s, i, scenes.length, settings));
+  useWebMCP({
+    name: "read_flow_scenes",
+    description: "Read the scene prompts currently shown in Flow Scene & Prompt Studio.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true, untrustedContentHint: true },
+    execute: () => runWebMCPTool("read_flow_scenes", () => scenes.length
+      ? scenes.map((scene, i) => `${scene.id}: Scene ${i + 1}: ${prompts[i] ?? ""}`).join("\n\n")
+      : "No scene prompts are currently shown."),
+  });
 
   async function copy(id: string, text: string) { if (await copyText(text)) { setCopied(id); setTimeout(() => setCopied(null), 1500); } }
 
