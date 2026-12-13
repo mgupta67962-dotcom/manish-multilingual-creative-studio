@@ -45,3 +45,5 @@ dist-ssr
 *.*-backup
 backups/
 *.tar.gz
+
+.netlify/
