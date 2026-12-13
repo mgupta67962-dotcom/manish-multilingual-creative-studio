@@ -414,7 +414,7 @@ Prioritize genuine functionality, prompt accuracy, reliability, and free usage o
 
 
 
-Api key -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
+Api key: [REDACTED - configure your API key in .env]
 
 This project was built with [Lovable](https://lovable.dev).
 

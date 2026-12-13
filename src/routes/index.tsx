@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { pageHead } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
-  head: () => pageHead("Your All-in-One AI Creation Studio", "Chat, generate and edit images, animate photos and edit videos with MANISH AI. No sign up needed."),
+  head: () => pageHead("Your All-in-One AI Creation Studio", "Chat, generate and edit images, animate photos and edit videos with MANISH X AI. No sign up needed."),
   component: Index,
 });
 

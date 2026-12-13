@@ -17,9 +17,9 @@ const FLOW_URL = "https://labs.google/fx/tools/flow";
 export const Route = createFileRoute("/flow-studio")({
   head: () => ({
     meta: [
-      { title: "Flow Scene & Prompt Studio — MANISH AI" },
+      { title: "Flow Scene & Prompt Studio — MANISH X AI" },
       { name: "description", content: "Turn a story into scene-by-scene video prompts with camera moves and lighting, then copy them into Google Flow." },
-      { property: "og:title", content: "Flow Scene & Prompt Studio — MANISH AI" },
+      { property: "og:title", content: "Flow Scene & Prompt Studio — MANISH X AI" },
       { property: "og:description", content: "Scene-by-scene video prompts with camera directions, ready to copy into Google Flow." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

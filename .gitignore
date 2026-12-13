@@ -30,3 +30,18 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environment secrets
+.env
+.env.*
+.envn
+!.env.example
+
+# Local backups and archives
+*.bak
+*.backup*
+*.pre-*
+*.before-*
+*.*-backup
+backups/
+*.tar.gz

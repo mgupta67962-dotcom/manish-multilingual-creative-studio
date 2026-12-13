@@ -124,7 +124,7 @@ function ImageToVideo() {
 }
 
 function TextAnim() {
-  const [text, setText] = useState("MANISH AI");
+  const [text, setText] = useState("MANISH X AI");
   const [aspect, setAspect] = useState<keyof typeof ASPECTS>("9:16");
   const [busy, setBusy] = useState("");
   const [blob, setBlob] = useState<Blob | null>(null);

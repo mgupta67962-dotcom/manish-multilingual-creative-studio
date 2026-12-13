@@ -111,3 +111,102 @@
 .studio-layout { display: grid; gap: 24px; }
 @media (min-width: 1024px) { .studio-layout { grid-template-columns: minmax(0, 1fr) 320px; } }
 @media (prefers-reduced-motion: reduce) { .animate-rise, .animate-float { animation: none; } }
+
+/* MANISH AI GLOBAL THEMES */
+
+:root[data-theme="gemini-light"] {
+  --background: oklch(0.97 0.025 285);
+  --foreground: oklch(0.22 0.04 285);
+  --card: oklch(1 0.01 285 / 90%);
+  --card-foreground: oklch(0.22 0.04 285);
+  --popover: oklch(1 0.01 285);
+  --popover-foreground: oklch(0.22 0.04 285);
+  --primary: oklch(0.55 0.22 290);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.92 0.04 290);
+  --secondary-foreground: oklch(0.28 0.06 285);
+  --muted: oklch(0.93 0.025 285);
+  --muted-foreground: oklch(0.48 0.04 285);
+  --accent: oklch(0.75 0.13 240);
+  --accent-foreground: oklch(0.2 0.04 285);
+  --border: oklch(0.82 0.035 285);
+  --input: oklch(0.85 0.03 285);
+  --ring: oklch(0.55 0.22 290);
+  --glow: oklch(0.65 0.18 290);
+  --gradient-brand: linear-gradient(120deg, #9b72f2, #f09acb, #79baff);
+  --gradient-bg: radial-gradient(900px 500px at 10% 0%, #e8d9ff, transparent 65%), radial-gradient(900px 500px at 100% 0%, #d9eaff, transparent 65%), #f8f7ff;
+  --shadow-glow: 0 10px 40px -10px #a78bfa80;
+}
+
+:root[data-theme="aurora"] {
+  --background: oklch(0.12 0.045 245);
+  --foreground: oklch(0.96 0.02 220);
+  --card: oklch(0.18 0.055 245 / 78%);
+  --card-foreground: oklch(0.96 0.02 220);
+  --popover: oklch(0.17 0.05 245);
+  --popover-foreground: oklch(0.96 0.02 220);
+  --primary: oklch(0.72 0.17 195);
+  --primary-foreground: oklch(0.12 0.04 245);
+  --secondary: oklch(0.24 0.07 250);
+  --secondary-foreground: oklch(0.96 0.02 220);
+  --muted: oklch(0.22 0.06 245);
+  --muted-foreground: oklch(0.72 0.06 220);
+  --accent: oklch(0.68 0.2 265);
+  --accent-foreground: white;
+  --border: oklch(0.8 0.1 220 / 16%);
+  --input: oklch(0.8 0.1 220 / 20%);
+  --ring: oklch(0.72 0.17 195);
+  --glow: oklch(0.72 0.17 195);
+  --gradient-brand: linear-gradient(120deg, #22d3ee, #3b82f6, #8b5cf6);
+  --gradient-bg: radial-gradient(1000px 600px at 10% 0%, #164e6380, transparent 65%), radial-gradient(900px 500px at 100% 0%, #4338ca70, transparent 65%), #080f20;
+  --shadow-glow: 0 10px 40px -10px #22d3ee80;
+}
+
+:root[data-theme="sunset"] {
+  --primary: oklch(0.7 0.2 35);
+  --primary-foreground: white;
+  --secondary: oklch(0.25 0.06 325);
+  --secondary-foreground: oklch(0.97 0.02 40);
+  --accent: oklch(0.72 0.18 350);
+  --border: oklch(0.8 0.1 30 / 16%);
+  --input: oklch(0.8 0.1 30 / 20%);
+  --ring: oklch(0.7 0.2 35);
+  --glow: oklch(0.72 0.18 350);
+  --gradient-brand: linear-gradient(120deg, #fb923c, #f472b6, #a78bfa);
+  --gradient-bg: radial-gradient(1000px 600px at 10% 0%, #9a341280, transparent 65%), radial-gradient(900px 500px at 100% 0%, #83184380, transparent 65%), #160d1b;
+  --shadow-glow: 0 10px 40px -10px #fb923c80;
+}
+
+:root[data-theme="dynamic"] {
+  --primary: oklch(0.7 0.2 285);
+  --accent: oklch(0.7 0.18 210);
+  --ring: oklch(0.7 0.2 285);
+  --glow: oklch(0.7 0.2 285);
+  --gradient-brand: linear-gradient(120deg, #8b5cf6, #06b6d4, #ec4899, #8b5cf6);
+  --gradient-bg: radial-gradient(1000px 600px at 10% 0%, #6d28d980, transparent 65%), radial-gradient(900px 500px at 100% 0%, #0891b280, transparent 65%), #0b1020;
+  --shadow-glow: 0 10px 40px -10px #8b5cf680;
+}
+
+:root[data-theme="dynamic"] body {
+  background-size: 180% 180%;
+  animation: manish-dynamic-bg 14s ease-in-out infinite alternate;
+}
+
+:root[data-theme="dynamic"] .text-gradient,
+:root[data-theme="dynamic"] .bg-brand {
+  background-size: 200% 200%;
+  animation: manish-dynamic-bg 8s ease-in-out infinite alternate;
+}
+
+@keyframes manish-dynamic-bg {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="dynamic"] body,
+  :root[data-theme="dynamic"] .text-gradient,
+  :root[data-theme="dynamic"] .bg-brand {
+    animation: none;
+  }
+}

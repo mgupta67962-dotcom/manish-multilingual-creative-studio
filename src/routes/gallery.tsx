@@ -9,7 +9,7 @@ import { deleteCreation, download, listCreations, type Creation } from "@/lib/ga
 import { pageHead } from "@/lib/utils";
 
 export const Route = createFileRoute("/gallery")({
-  head: () => pageHead("My Creations", "Your saved MANISH AI images and videos."),
+  head: () => pageHead("My Creations", "Your saved MANISH X AI images and videos."),
   component: Gallery,
 });
 

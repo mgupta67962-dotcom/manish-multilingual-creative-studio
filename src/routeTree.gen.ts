@@ -10,6 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdvancedChatRouteImport } from './routes/advanced-chat'
+import { Route as ArcadeRouteImport } from './routes/arcade'
 import { Route as ChatRouteImport } from './routes/chat'
 import { Route as EditRouteImport } from './routes/edit'
 import { Route as EditorRouteImport } from './routes/editor'
@@ -19,12 +21,24 @@ import { Route as FreeVideoMakerRouteImport } from './routes/free-video-maker'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as ImageRouteImport } from './routes/image'
 import { Route as McpRouteImport } from './routes/mcp'
+import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as TemplatesRouteImport } from './routes/templates'
 import { Route as VideoRouteImport } from './routes/video'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApiImageRouteImport } from './routes/api/image'
 import { Route as ApiImageEditRouteImport } from './routes/api/image-edit'
+import { Route as Arcade2248RouteImport } from './routes/arcade.2248'
+import { Route as ArcadeCarromRouteImport } from './routes/arcade.carrom'
+import { Route as ArcadeChessRouteImport } from './routes/arcade.chess'
+import { Route as ArcadeDailyRouteImport } from './routes/arcade.daily'
+import { Route as ArcadeLeaderboardRouteImport } from './routes/arcade.leaderboard'
+import { Route as ArcadeMemoryRouteImport } from './routes/arcade.memory'
+import { Route as ArcadeNumberRouteImport } from './routes/arcade.number'
+import { Route as ArcadePatternRouteImport } from './routes/arcade.pattern'
+import { Route as ArcadeProgressRouteImport } from './routes/arcade.progress'
+import { Route as ArcadeSlidingRouteImport } from './routes/arcade.sliding'
+import { Route as ArcadeSudokuRouteImport } from './routes/arcade.sudoku'
 import { Route as ApiVideoIndexRouteImport } from './routes/api/video/index'
 import { Route as ApiVideoIdRouteImport } from './routes/api/video/$id'
 import { Route as ApiVideoModelsRouteImport } from './routes/api/video/models'
@@ -33,6 +47,16 @@ import { Route as ApiVideoIdContentRouteImport } from './routes/api/video/$id.co
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdvancedChatRoute = AdvancedChatRouteImport.update({
+  id: '/advanced-chat',
+  path: '/advanced-chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArcadeRoute = ArcadeRouteImport.update({
+  id: '/arcade',
+  path: '/arcade',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChatRoute = ChatRouteImport.update({
@@ -80,6 +104,11 @@ const McpRoute = McpRouteImport.update({
   path: '/mcp',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TemplatesRoute = TemplatesRouteImport.update({
   id: '/templates',
   path: '/templates',
@@ -111,6 +140,61 @@ const ApiImageEditRoute = ApiImageEditRouteImport.update({
   path: '/api/image-edit',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Arcade2248Route = Arcade2248RouteImport.update({
+  id: '/2248',
+  path: '/2248',
+  getParentRoute: () => ArcadeRoute,
+} as any)
+const ArcadeCarromRoute = ArcadeCarromRouteImport.update({
+  id: '/carrom',
+  path: '/carrom',
+  getParentRoute: () => ArcadeRoute,
+} as any)
+const ArcadeChessRoute = ArcadeChessRouteImport.update({
+  id: '/chess',
+  path: '/chess',
+  getParentRoute: () => ArcadeRoute,
+} as any)
+const ArcadeDailyRoute = ArcadeDailyRouteImport.update({
+  id: '/daily',
+  path: '/daily',
+  getParentRoute: () => ArcadeRoute,
+} as any)
+const ArcadeLeaderboardRoute = ArcadeLeaderboardRouteImport.update({
+  id: '/leaderboard',
+  path: '/leaderboard',
+  getParentRoute: () => ArcadeRoute,
+} as any)
+const ArcadeMemoryRoute = ArcadeMemoryRouteImport.update({
+  id: '/memory',
+  path: '/memory',
+  getParentRoute: () => ArcadeRoute,
+} as any)
+const ArcadeNumberRoute = ArcadeNumberRouteImport.update({
+  id: '/number',
+  path: '/number',
+  getParentRoute: () => ArcadeRoute,
+} as any)
+const ArcadePatternRoute = ArcadePatternRouteImport.update({
+  id: '/pattern',
+  path: '/pattern',
+  getParentRoute: () => ArcadeRoute,
+} as any)
+const ArcadeProgressRoute = ArcadeProgressRouteImport.update({
+  id: '/progress',
+  path: '/progress',
+  getParentRoute: () => ArcadeRoute,
+} as any)
+const ArcadeSlidingRoute = ArcadeSlidingRouteImport.update({
+  id: '/sliding',
+  path: '/sliding',
+  getParentRoute: () => ArcadeRoute,
+} as any)
+const ArcadeSudokuRoute = ArcadeSudokuRouteImport.update({
+  id: '/sudoku',
+  path: '/sudoku',
+  getParentRoute: () => ArcadeRoute,
+} as any)
 const ApiVideoIndexRoute = ApiVideoIndexRouteImport.update({
   id: '/api/video/',
   path: '/api/video/',
@@ -134,6 +218,8 @@ const ApiVideoIdContentRoute = ApiVideoIdContentRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/advanced-chat': typeof AdvancedChatRoute
+  '/arcade': typeof ArcadeRouteWithChildren
   '/chat': typeof ChatRoute
   '/edit': typeof EditRoute
   '/editor': typeof EditorRoute
@@ -143,12 +229,24 @@ export interface FileRoutesByFullPath {
   '/gallery': typeof GalleryRoute
   '/image': typeof ImageRoute
   '/mcp': typeof McpRoute
+  '/settings': typeof SettingsRoute
   '/templates': typeof TemplatesRoute
   '/video': typeof VideoRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/chat': typeof ApiChatRoute
   '/api/image': typeof ApiImageRoute
   '/api/image-edit': typeof ApiImageEditRoute
+  '/arcade/2248': typeof Arcade2248Route
+  '/arcade/carrom': typeof ArcadeCarromRoute
+  '/arcade/chess': typeof ArcadeChessRoute
+  '/arcade/daily': typeof ArcadeDailyRoute
+  '/arcade/leaderboard': typeof ArcadeLeaderboardRoute
+  '/arcade/memory': typeof ArcadeMemoryRoute
+  '/arcade/number': typeof ArcadeNumberRoute
+  '/arcade/pattern': typeof ArcadePatternRoute
+  '/arcade/progress': typeof ArcadeProgressRoute
+  '/arcade/sliding': typeof ArcadeSlidingRoute
+  '/arcade/sudoku': typeof ArcadeSudokuRoute
   '/api/video/$id': typeof ApiVideoIdRouteWithChildren
   '/api/video/models': typeof ApiVideoModelsRoute
   '/api/video/': typeof ApiVideoIndexRoute
@@ -156,6 +254,8 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/advanced-chat': typeof AdvancedChatRoute
+  '/arcade': typeof ArcadeRouteWithChildren
   '/chat': typeof ChatRoute
   '/edit': typeof EditRoute
   '/editor': typeof EditorRoute
@@ -165,12 +265,24 @@ export interface FileRoutesByTo {
   '/gallery': typeof GalleryRoute
   '/image': typeof ImageRoute
   '/mcp': typeof McpRoute
+  '/settings': typeof SettingsRoute
   '/templates': typeof TemplatesRoute
   '/video': typeof VideoRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/chat': typeof ApiChatRoute
   '/api/image': typeof ApiImageRoute
   '/api/image-edit': typeof ApiImageEditRoute
+  '/arcade/2248': typeof Arcade2248Route
+  '/arcade/carrom': typeof ArcadeCarromRoute
+  '/arcade/chess': typeof ArcadeChessRoute
+  '/arcade/daily': typeof ArcadeDailyRoute
+  '/arcade/leaderboard': typeof ArcadeLeaderboardRoute
+  '/arcade/memory': typeof ArcadeMemoryRoute
+  '/arcade/number': typeof ArcadeNumberRoute
+  '/arcade/pattern': typeof ArcadePatternRoute
+  '/arcade/progress': typeof ArcadeProgressRoute
+  '/arcade/sliding': typeof ArcadeSlidingRoute
+  '/arcade/sudoku': typeof ArcadeSudokuRoute
   '/api/video/$id': typeof ApiVideoIdRouteWithChildren
   '/api/video/models': typeof ApiVideoModelsRoute
   '/api/video': typeof ApiVideoIndexRoute
@@ -179,6 +291,8 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/advanced-chat': typeof AdvancedChatRoute
+  '/arcade': typeof ArcadeRouteWithChildren
   '/chat': typeof ChatRoute
   '/edit': typeof EditRoute
   '/editor': typeof EditorRoute
@@ -188,12 +302,24 @@ export interface FileRoutesById {
   '/gallery': typeof GalleryRoute
   '/image': typeof ImageRoute
   '/mcp': typeof McpRoute
+  '/settings': typeof SettingsRoute
   '/templates': typeof TemplatesRoute
   '/video': typeof VideoRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/chat': typeof ApiChatRoute
   '/api/image': typeof ApiImageRoute
   '/api/image-edit': typeof ApiImageEditRoute
+  '/arcade/2248': typeof Arcade2248Route
+  '/arcade/carrom': typeof ArcadeCarromRoute
+  '/arcade/chess': typeof ArcadeChessRoute
+  '/arcade/daily': typeof ArcadeDailyRoute
+  '/arcade/leaderboard': typeof ArcadeLeaderboardRoute
+  '/arcade/memory': typeof ArcadeMemoryRoute
+  '/arcade/number': typeof ArcadeNumberRoute
+  '/arcade/pattern': typeof ArcadePatternRoute
+  '/arcade/progress': typeof ArcadeProgressRoute
+  '/arcade/sliding': typeof ArcadeSlidingRoute
+  '/arcade/sudoku': typeof ArcadeSudokuRoute
   '/api/video/$id': typeof ApiVideoIdRouteWithChildren
   '/api/video/models': typeof ApiVideoModelsRoute
   '/api/video/': typeof ApiVideoIndexRoute
@@ -203,6 +329,8 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/advanced-chat'
+    | '/arcade'
     | '/chat'
     | '/edit'
     | '/editor'
@@ -212,12 +340,24 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/image'
     | '/mcp'
+    | '/settings'
     | '/templates'
     | '/video'
     | '/.well-known/oauth-protected-resource'
     | '/api/chat'
     | '/api/image'
     | '/api/image-edit'
+    | '/arcade/2248'
+    | '/arcade/carrom'
+    | '/arcade/chess'
+    | '/arcade/daily'
+    | '/arcade/leaderboard'
+    | '/arcade/memory'
+    | '/arcade/number'
+    | '/arcade/pattern'
+    | '/arcade/progress'
+    | '/arcade/sliding'
+    | '/arcade/sudoku'
     | '/api/video/$id'
     | '/api/video/models'
     | '/api/video/'
@@ -225,6 +365,8 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/advanced-chat'
+    | '/arcade'
     | '/chat'
     | '/edit'
     | '/editor'
@@ -234,12 +376,24 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/image'
     | '/mcp'
+    | '/settings'
     | '/templates'
     | '/video'
     | '/.well-known/oauth-protected-resource'
     | '/api/chat'
     | '/api/image'
     | '/api/image-edit'
+    | '/arcade/2248'
+    | '/arcade/carrom'
+    | '/arcade/chess'
+    | '/arcade/daily'
+    | '/arcade/leaderboard'
+    | '/arcade/memory'
+    | '/arcade/number'
+    | '/arcade/pattern'
+    | '/arcade/progress'
+    | '/arcade/sliding'
+    | '/arcade/sudoku'
     | '/api/video/$id'
     | '/api/video/models'
     | '/api/video'
@@ -247,6 +401,8 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/advanced-chat'
+    | '/arcade'
     | '/chat'
     | '/edit'
     | '/editor'
@@ -256,12 +412,24 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/image'
     | '/mcp'
+    | '/settings'
     | '/templates'
     | '/video'
     | '/.well-known/oauth-protected-resource'
     | '/api/chat'
     | '/api/image'
     | '/api/image-edit'
+    | '/arcade/2248'
+    | '/arcade/carrom'
+    | '/arcade/chess'
+    | '/arcade/daily'
+    | '/arcade/leaderboard'
+    | '/arcade/memory'
+    | '/arcade/number'
+    | '/arcade/pattern'
+    | '/arcade/progress'
+    | '/arcade/sliding'
+    | '/arcade/sudoku'
     | '/api/video/$id'
     | '/api/video/models'
     | '/api/video/'
@@ -270,6 +438,8 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdvancedChatRoute: typeof AdvancedChatRoute
+  ArcadeRoute: typeof ArcadeRouteWithChildren
   ChatRoute: typeof ChatRoute
   EditRoute: typeof EditRoute
   EditorRoute: typeof EditorRoute
@@ -279,6 +449,7 @@ export interface RootRouteChildren {
   GalleryRoute: typeof GalleryRoute
   ImageRoute: typeof ImageRoute
   McpRoute: typeof McpRoute
+  SettingsRoute: typeof SettingsRoute
   TemplatesRoute: typeof TemplatesRoute
   VideoRoute: typeof VideoRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -297,6 +468,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/advanced-chat': {
+      id: '/advanced-chat'
+      path: '/advanced-chat'
+      fullPath: '/advanced-chat'
+      preLoaderRoute: typeof AdvancedChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/arcade': {
+      id: '/arcade'
+      path: '/arcade'
+      fullPath: '/arcade'
+      preLoaderRoute: typeof ArcadeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/chat': {
@@ -362,6 +547,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof McpRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/templates': {
       id: '/templates'
       path: '/templates'
@@ -404,6 +596,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiImageEditRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/arcade/2248': {
+      id: '/arcade/2248'
+      path: '/2248'
+      fullPath: '/arcade/2248'
+      preLoaderRoute: typeof Arcade2248RouteImport
+      parentRoute: typeof ArcadeRoute
+    }
+    '/arcade/carrom': {
+      id: '/arcade/carrom'
+      path: '/carrom'
+      fullPath: '/arcade/carrom'
+      preLoaderRoute: typeof ArcadeCarromRouteImport
+      parentRoute: typeof ArcadeRoute
+    }
+    '/arcade/chess': {
+      id: '/arcade/chess'
+      path: '/chess'
+      fullPath: '/arcade/chess'
+      preLoaderRoute: typeof ArcadeChessRouteImport
+      parentRoute: typeof ArcadeRoute
+    }
+    '/arcade/daily': {
+      id: '/arcade/daily'
+      path: '/daily'
+      fullPath: '/arcade/daily'
+      preLoaderRoute: typeof ArcadeDailyRouteImport
+      parentRoute: typeof ArcadeRoute
+    }
+    '/arcade/leaderboard': {
+      id: '/arcade/leaderboard'
+      path: '/leaderboard'
+      fullPath: '/arcade/leaderboard'
+      preLoaderRoute: typeof ArcadeLeaderboardRouteImport
+      parentRoute: typeof ArcadeRoute
+    }
+    '/arcade/memory': {
+      id: '/arcade/memory'
+      path: '/memory'
+      fullPath: '/arcade/memory'
+      preLoaderRoute: typeof ArcadeMemoryRouteImport
+      parentRoute: typeof ArcadeRoute
+    }
+    '/arcade/number': {
+      id: '/arcade/number'
+      path: '/number'
+      fullPath: '/arcade/number'
+      preLoaderRoute: typeof ArcadeNumberRouteImport
+      parentRoute: typeof ArcadeRoute
+    }
+    '/arcade/pattern': {
+      id: '/arcade/pattern'
+      path: '/pattern'
+      fullPath: '/arcade/pattern'
+      preLoaderRoute: typeof ArcadePatternRouteImport
+      parentRoute: typeof ArcadeRoute
+    }
+    '/arcade/progress': {
+      id: '/arcade/progress'
+      path: '/progress'
+      fullPath: '/arcade/progress'
+      preLoaderRoute: typeof ArcadeProgressRouteImport
+      parentRoute: typeof ArcadeRoute
+    }
+    '/arcade/sliding': {
+      id: '/arcade/sliding'
+      path: '/sliding'
+      fullPath: '/arcade/sliding'
+      preLoaderRoute: typeof ArcadeSlidingRouteImport
+      parentRoute: typeof ArcadeRoute
+    }
+    '/arcade/sudoku': {
+      id: '/arcade/sudoku'
+      path: '/sudoku'
+      fullPath: '/arcade/sudoku'
+      preLoaderRoute: typeof ArcadeSudokuRouteImport
+      parentRoute: typeof ArcadeRoute
+    }
     '/api/video/': {
       id: '/api/video/'
       path: '/api/video'
@@ -435,6 +704,37 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface ArcadeRouteChildren {
+  Arcade2248Route: typeof Arcade2248Route
+  ArcadeCarromRoute: typeof ArcadeCarromRoute
+  ArcadeChessRoute: typeof ArcadeChessRoute
+  ArcadeDailyRoute: typeof ArcadeDailyRoute
+  ArcadeLeaderboardRoute: typeof ArcadeLeaderboardRoute
+  ArcadeMemoryRoute: typeof ArcadeMemoryRoute
+  ArcadeNumberRoute: typeof ArcadeNumberRoute
+  ArcadePatternRoute: typeof ArcadePatternRoute
+  ArcadeProgressRoute: typeof ArcadeProgressRoute
+  ArcadeSlidingRoute: typeof ArcadeSlidingRoute
+  ArcadeSudokuRoute: typeof ArcadeSudokuRoute
+}
+
+const ArcadeRouteChildren: ArcadeRouteChildren = {
+  Arcade2248Route: Arcade2248Route,
+  ArcadeCarromRoute: ArcadeCarromRoute,
+  ArcadeChessRoute: ArcadeChessRoute,
+  ArcadeDailyRoute: ArcadeDailyRoute,
+  ArcadeLeaderboardRoute: ArcadeLeaderboardRoute,
+  ArcadeMemoryRoute: ArcadeMemoryRoute,
+  ArcadeNumberRoute: ArcadeNumberRoute,
+  ArcadePatternRoute: ArcadePatternRoute,
+  ArcadeProgressRoute: ArcadeProgressRoute,
+  ArcadeSlidingRoute: ArcadeSlidingRoute,
+  ArcadeSudokuRoute: ArcadeSudokuRoute,
+}
+
+const ArcadeRouteWithChildren =
+  ArcadeRoute._addFileChildren(ArcadeRouteChildren)
+
 interface ApiVideoIdRouteChildren {
   ApiVideoIdContentRoute: typeof ApiVideoIdContentRoute
 }
@@ -449,6 +749,8 @@ const ApiVideoIdRouteWithChildren = ApiVideoIdRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdvancedChatRoute: AdvancedChatRoute,
+  ArcadeRoute: ArcadeRouteWithChildren,
   ChatRoute: ChatRoute,
   EditRoute: EditRoute,
   EditorRoute: EditorRoute,
@@ -458,6 +760,7 @@ const rootRouteChildren: RootRouteChildren = {
   GalleryRoute: GalleryRoute,
   ImageRoute: ImageRoute,
   McpRoute: McpRoute,
+  SettingsRoute: SettingsRoute,
   TemplatesRoute: TemplatesRoute,
   VideoRoute: VideoRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:

@@ -1,6 +1,6 @@
 export async function apiError(res: Response) {
   let msg = `Request failed (${res.status})`;
-  try { const j = await res.json(); if (j.error) msg = j.error; } catch {}
+  try { const j = await res.json(); if (j.error) msg = j.detail ? `${j.error}: ${j.detail}` : j.error; } catch {}
   return new Error(msg);
 }
 export async function generateImage(prompt: string, size: string): Promise<string> {

@@ -1,11 +1,12 @@
 import { cn } from "@/lib/utils";
 import { Link } from "@tanstack/react-router";
-import { Home, MessageSquare, ImagePlus, Wand2, Film, Clapperboard, Sparkles as Enh, FolderHeart, Upload, Images, ScrollText, LayoutTemplate, Menu } from "lucide-react";
+import { Home, MessageSquare, ImagePlus, Wand2, Film, Clapperboard, Sparkles as Enh, FolderHeart, Upload, Images, ScrollText, LayoutTemplate, Menu, Settings, Gamepad2 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 
 export const TOOLS = [
   { to: "/chat", label: "AI Chat", icon: MessageSquare, desc: "Hindi, English & Hinglish chat" },
+  { to: "/advanced-chat", label: "Advanced AI Chat", icon: Enh, desc: "Advanced chat with image, voice and camera tools" },
   { to: "/image", label: "Image Generator", icon: ImagePlus, desc: "Text to image in 4 styles" },
   { to: "/edit", label: "Image Editor", icon: Wand2, desc: "Edit, remove or replace backgrounds" },
   { to: "/enhance", label: "Photo Enhancer", icon: Enh, desc: "Sharpen, denoise and upscale" },
@@ -15,9 +16,10 @@ export const TOOLS = [
   { to: "/flow-studio", label: "Flow Prompts", icon: ScrollText, desc: "Scene-by-scene prompts for Google Flow" },
   { to: "/editor", label: "Video Editor", icon: Clapperboard, desc: "Trim, merge, filters, captions" },
   { to: "/gallery", label: "My Creations", icon: FolderHeart, desc: "Saved images and videos" },
+  { to: "/arcade", label: "Brain Games", icon: Gamepad2, desc: "Smart brain games and daily challenges" },
 ] as const;
 
-const NAV = [{ to: "/", label: "Home", icon: Home }, ...TOOLS.filter((t) => ["/chat", "/image", "/video", "/gallery"].includes(t.to))];
+const NAV = [{ to: "/", label: "Home", icon: Home }, ...TOOLS.filter((t) => ["/chat", "/image", "/video", "/gallery", "/arcade"].includes(t.to)), { to: "/settings", label: "Settings", icon: Settings }];
 
 export function Shell({ children }: { children: React.ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -33,6 +35,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             {TOOLS.map((t) => (
               <Link key={t.to} to={t.to} className="rounded-lg px-3 py-1.5 text-sm text-muted-foreground transition hover:bg-secondary hover:text-foreground" activeProps={{ className: "bg-secondary text-foreground" }}>{t.label}</Link>
             ))}
+          <Link to="/settings" className="rounded-lg px-3 py-1.5 text-sm text-muted-foreground transition hover:bg-secondary hover:text-foreground" activeProps={{ className: "bg-secondary text-foreground" }}>Settings</Link>
           </nav>
           <Button variant="ghost" size="icon" className="xl:hidden" aria-label="All studio tools" aria-expanded={menuOpen} onClick={() => setMenuOpen(value => !value)}><Menu /></Button>
         </div>
@@ -40,7 +43,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       </header>
       <main className="mx-auto max-w-6xl px-4 py-6 animate-rise">{children}</main>
       <nav className="fixed inset-x-0 bottom-0 z-30 glass border-x-0 border-b-0 md:hidden">
-        <div className="grid grid-cols-5">
+        <div className="grid grid-cols-7">
           {NAV.map((t) => (
             <Link key={t.to} to={t.to} activeOptions={{ exact: t.to === "/" }} className="flex flex-col items-center gap-1 py-2.5 text-[11px] text-muted-foreground" activeProps={{ className: "text-foreground" }}>
               <t.icon className="size-5" />{t.label.split(" ")[0]}
