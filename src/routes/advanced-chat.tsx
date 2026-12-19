@@ -183,7 +183,13 @@ function AdvancedChat() {
   const [historyReady, setHistoryReady] = useState(false);
   const [activeConversationId, setActiveConversationId] = useState("");
   const [input, setInput] = useState("");
-  const [photo, setPhoto] = useState("");
+  const [photos, setPhotos] = useState<string[]>([]);
+  const [viewerPhoto, setViewerPhoto] = useState("");
+  const [cropIndex, setCropIndex] = useState<number | null>(null);
+  const [cropRatio, setCropRatio] = useState("free");
+  const [cropRotation, setCropRotation] = useState(0);
+  const [cropBox, setCropBox] = useState({ x: 10, y: 10, w: 80, h: 80 });
+
   const [loading, setLoading] = useState(false);
   const [preparing, setPreparing] = useState(false);
   const [listening, setListening] = useState(false);
@@ -300,12 +306,25 @@ function AdvancedChat() {
     };
   }, []);
 
-  async function choosePhoto(file?: File) {
-    if (!file) return;
+  async function choosePhotos(files?: FileList | File[]) {
+    if (!files?.length) return;
+    const selected = Array.from(files);
+    const remaining = 10 - photos.length;
+    if (remaining <= 0) {
+      toast.error("Maximum 10 images allowed.");
+      return;
+    }
+    if (selected.length > remaining) {
+      toast.error(`Only ${remaining} more image(s) can be added.`);
+    }
     setPreparing(true);
     setError("");
     try {
-      setPhoto(await preparePhoto(file));
+      const prepared: string[] = [];
+      for (const file of selected.slice(0, remaining)) {
+        prepared.push(await preparePhoto(file));
+      }
+      setPhotos(current => [...current, ...prepared].slice(0, 10));
     } catch (e) {
       toast.error((e as Error).message);
     } finally {
@@ -315,20 +334,20 @@ function AdvancedChat() {
 
   async function send(voiceText?: string, fromVoiceMode = voiceMode) {
     const text = (voiceText ?? input).trim();
-    if ((!text && !photo) || loading || preparing) return;
+    if ((!text && photos.length === 0) || loading || preparing) return;
 
     const next: ChatMessage[] = [
       ...msgs,
       {
         role: "user",
-        content: text || "Please analyze this image.",
-        ...(photo ? { image: photo } : {}),
+        content: text || "Please analyze these images.",
+        ...(photos.length ? { images: [...photos] } : {}),
       },
     ];
 
     setMsgs(next);
     setInput("");
-    setPhoto("");
+    setPhotos([]);
     setLoading(true);
     setError("");
 
@@ -576,7 +595,14 @@ function AdvancedChat() {
     canvas.toBlob(async (blob) => {
       if (!blob) return;
       try {
-        setPhoto(await readDataUrl(blob));
+        const capturedPhoto = await readDataUrl(blob);
+        setPhotos(current => {
+          if (current.length >= 10) {
+            toast.error("Maximum 10 images allowed.");
+            return current;
+          }
+          return [...current, capturedPhoto];
+        });
         streamRef.current?.getTracks().forEach((track) => track.stop());
         streamRef.current = null;
         setCameraOn(false);
@@ -642,7 +668,7 @@ function AdvancedChat() {
     setActiveConversationId(conversation.id);
     setMsgs(conversation.messages);
     setInput("");
-    setPhoto("");
+    setPhotos([]);
     setError("");
     window.speechSynthesis?.cancel();
     setSpeaking(false);
@@ -665,7 +691,7 @@ function AdvancedChat() {
     setActiveConversationId(createConversationId());
     setMsgs([]);
     setInput("");
-    setPhoto("");
+    setPhotos([]);
     setError("");
     window.speechSynthesis?.cancel();
     setSpeaking(false);
@@ -789,12 +815,28 @@ function AdvancedChat() {
         </div>
       )}
 
-      {photo && (
-        <div className="relative z-10 mt-2 w-fit rounded-xl glass p-2">
-          <img src={photo} alt="Photo ready to send" className="h-20 max-w-36 rounded-lg object-cover" />
-          <button onClick={() => setPhoto("")} className="absolute -right-2 -top-2 rounded-full bg-background p-1" aria-label="Remove photo">
-            <X className="size-4" />
+      {photos.length > 0 && (
+        <div className="relative z-10 mt-2 flex max-w-full flex-wrap gap-2 rounded-xl glass p-2">
+          {photos.map((photo, index) => (
+            <div key={index} className="relative">
+              <button type="button" onClick={() => setViewerPhoto(photo)} aria-label={`Zoom image ${index + 1}`}>
+                <img src={photo} alt={`Photo ${index + 1}`} className="h-20 w-20 rounded-lg object-cover" />
+              </button>
+              <button type="button" onClick={() => setPhotos(current => current.filter((_, i) => i !== index))} className="absolute -right-2 -top-2 rounded-full bg-background p-1" aria-label={`Remove image ${index + 1}`}>
+                <X className="size-4" />
+              </button>
+            </div>
+          ))}
+          <span className="self-end text-xs text-muted-foreground">{photos.length}/10 images</span>
+        </div>
+      )}
+
+      {viewerPhoto && (
+        <div className="fixed inset-0 z-[130] flex items-center justify-center bg-black/90 p-3" onClick={() => setViewerPhoto("")}>
+          <button type="button" className="absolute right-4 top-4 rounded-full bg-background p-2" onClick={() => setViewerPhoto("")} aria-label="Close preview">
+            <X className="size-5" />
           </button>
+          <img src={viewerPhoto} alt="Image preview" className="max-h-[85dvh] max-w-full rounded-xl object-contain" onClick={e => e.stopPropagation()} />
         </div>
       )}
 
@@ -986,7 +1028,7 @@ function AdvancedChat() {
           accept="image/jpeg,image/png,image/webp"
           className="hidden"
           onChange={(e) => {
-            choosePhoto(e.target.files?.[0]);
+            void choosePhotos(e.currentTarget.files ?? undefined);
             e.currentTarget.value = "";
           }}
         />
@@ -1022,16 +1064,16 @@ function AdvancedChat() {
               <Video />
             </Button>
             <Button
-              type={input.trim() || photo ? "submit" : "button"}
+              type={input.trim() || photos.length > 0 ? "submit" : "button"}
               variant="hero"
               size="icon"
               disabled={loading || preparing}
               onClick={() => {
-                if (!input.trim() && !photo) enterVoiceMode();
+                if (!input.trim() && photos.length === 0) enterVoiceMode();
               }}
-              aria-label={input.trim() || photo ? "Send message" : "Open Voice Mode"}
+              aria-label={input.trim() || photos.length > 0 ? "Send message" : "Open Voice Mode"}
             >
-              {input.trim() || photo ? <Send /> : <Mic />}
+              {input.trim() || photos.length > 0 ? <Send /> : <Mic />}
             </Button>
           </div>
         </div>

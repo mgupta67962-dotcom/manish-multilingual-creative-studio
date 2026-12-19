@@ -89,15 +89,36 @@ GENERAL:
 
 
 
-const imageSchema = z.string().min(50).max(1_800_000).regex(/^data:image\/(?:jpeg|png|webp);base64,/);
+const imageSchema = z.string()
+  .min(50)
+  .max(1_800_000)
+  .regex(/^data:image\/(?:jpeg|png|webp);base64,/);
 
 const messageSchema = z.object({
   role: z.enum(["user", "assistant"]),
   content: z.string().max(12_000),
   image: imageSchema.optional(),
+  images: z.array(imageSchema).max(10).optional(),
 }).superRefine((message, ctx) => {
-  if (message.role === "assistant" && message.image) {
-    ctx.addIssue({ code: "custom", message: "Assistant messages cannot contain images" });
+  if (message.role === "assistant" && (message.image || message.images?.length)) {
+    ctx.addIssue({
+      code: "custom",
+      message: "Assistant messages cannot contain images",
+    });
+  }
+
+  if (message.image && message.images?.length) {
+    ctx.addIssue({
+      code: "custom",
+      message: "Use image or images, not both",
+    });
+  }
+
+  if ((message.images?.length || 0) > 10) {
+    ctx.addIssue({
+      code: "custom",
+      message: "Maximum 10 images allowed",
+    });
   }
 });
 
@@ -130,12 +151,12 @@ export const Route = createFileRoute("/api/chat")({
 
         const { messages, mode } = parsed.data;
 
-        if (!messages.some((m) => m.role === "user" && (m.content.trim() || m.image))) {
+        if (!messages.some((m) => m.role === "user" && (m.content.trim() || m.image || m.images?.length))) {
           return Response.json({ error: "No message." }, { status: 400 });
         }
 
         const contents = messages.slice(-20)
-          .filter((m) => m.content.trim() || m.image)
+          .filter((m) => m.content.trim() || m.image || m.images?.length)
           .map((m) => {
             const parts: Array<Record<string, unknown>> = [];
 
@@ -143,8 +164,14 @@ export const Route = createFileRoute("/api/chat")({
               parts.push({ text: m.content });
             }
 
-            if (m.image) {
-              const [header, data] = m.image.split(",", 2);
+            const imageList = m.images?.length
+              ? m.images
+              : m.image
+                ? [m.image]
+                : [];
+
+            for (const image of imageList) {
+              const [header, data] = image.split(",", 2);
               const mimeType = header?.match(/^data:(image\/(?:jpeg|png|webp));base64$/)?.[1];
 
               if (mimeType && data) {
